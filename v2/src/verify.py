@@ -2,7 +2,7 @@
 import asyncio, html, pathlib, re, subprocess, sys
 from playwright.async_api import async_playwright
 sys.path.insert(0, "v2/src")
-from menu import PIECES, LOOKS, per_table, money
+from menu import PIECES, LOOKS, per_table, money, unit
 
 V2 = pathlib.Path("v2").resolve()
 PDF = V2 / "print/gaps-2027-centerpiece-menu.pdf"
@@ -13,26 +13,26 @@ def check(ok, msg):
 
 src = (V2 / "web/index.html").read_text()
 web = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", "", src, flags=re.S)))
-pdf = subprocess.run(["pdftotext", "-layout", str(PDF), "-"], capture_output=True, text=True).stdout
-
+pdf = re.sub(r"\s+", " ", subprocess.run(["pdftotext", str(PDF), "-"], capture_output=True, text=True).stdout)
 BANNED = ["wholesale", "margin", "gross profit", "southland", "chris", "by request", "awp", "workplace plants",
-          "in stock", "ready to ship", "discount", "nonprofit rate", "donation", "elevate", "seamless", "curated",
-          "unleash", "testimonial", "gt commercialization", "7-day", "cactus", "19.60", "14.40", "18.70", "30.50"]
+          "in stock", "ready to ship", "elevate", "seamless", "curated", "unleash", "testimonial", "gt commercialization",
+          "7-day", "cactus", "cleared away", "packing", "placement on every table", "placed on every table",
+          "14.40", "18.70", "19.60", "30.50", "30.90", "25.50", "19.90", "14.30"]
 for name, txt in [("web", web), ("pdf", pdf)]:
     low = txt.lower()
     for b in BANNED:
         check(b not in low, f"{name}: no '{b}'")
     check("!" not in txt, f"{name}: no exclamation marks")
     for p in PIECES:
-        check(money(p["price"]) in txt, f"{name}: price {p['size']} {p['name']} {money(p['price'])}")
+        check(unit(p["price"]) in txt and unit(p["regular"]) in txt, f"{name}: {p['id']} regular {unit(p['regular'])} / nonprofit {unit(p['price'])}")
     for l in LOOKS:
         for n in (30, 40):
             check(money(per_table(l["items"]) * n) in txt, f"{name}: {l['name']} x{n} = {money(per_table(l['items'])*n)}")
-    for s in ["$1,000", "50%", "7–14", "3-day", "late winter", "made to order"]:
-        check(s.lower() in low, f"{name}: mentions {s}")
+    for s_ in ["10% nonprofit discount", "$1,000", "50%", "7–14", "3-day", "late winter", "made to order", "illustrative render", "just ask"]:
+        check(s_.lower() in low, f"{name}: mentions {s_}")
 
 info = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True).stdout
-check("Pages:           5" in info, "pdf: 5 pages (6 max)")
+check("Pages:           6" in info, "pdf: 6 pages (6 max)")
 fonts = subprocess.run(["pdffonts", str(PDF)], capture_output=True, text=True).stdout
 check("Type 3" not in fonts and "Instrument" in fonts and "Liberation" not in fonts, "pdf: vector text, Instrument fonts only")
 check(not re.search(r'(src|href)="https?://(?!atlantahouseplants)', src), "web: no external assets")
@@ -55,21 +55,24 @@ async def ui():
             bad = await pg.evaluate("[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)")
             check(not bad, f"all images load at {vp['width']}px")
             check(not errs, f"no console/network errors at {vp['width']}px {errs}")
-        # builder: defaults to the anchored trio at 30 tables
+        # builder: starts at "one garden bowl", 30 tables
         txt = lambda s: pg.inner_text(s)
-        check(await txt("#per") == "$111" and await txt("#total") == "$3,330", "builder starts at anchored trio, 30 tables = $3,330")
+        check(await txt("#per") == "$40.50" and await txt("#total") == "$1,215", "builder starts at one garden bowl, 30 tables = $1,215")
         await pg.click('.seg button[data-n="40"]')
-        check(await txt("#total") == "$4,440", "builder 40 tables = $4,440")
-        await pg.click('.chip[data-chip="terracotta"]')
-        check(await txt("#total") == "$2,160", "terracotta preset at 40 = $2,160")
+        check(await txt("#total") == "$1,620", "builder 40 tables = $1,620")
+        await pg.click('.chip[data-chip="trio"]')
+        check(await txt("#total") == "$4,860", "trio preset at 40 = $4,860")
+        await pg.click('.chip[data-chip="favors"]')
+        check(await txt("#total") == "$4,500", "favors preset at 40 = $4,500")
         await pg.click('.chip[data-chip="clear"]')
-        await pg.click('.b-row[data-id="green6"] .inc')
+        for _ in range(3):
+            await pg.click('.b-row[data-id="succ2"] .inc')
         await pg.click('.seg button[data-n="30"]')
-        check(await txt("#total") == "$870" and "minimum" in (await txt("#warn")).lower(), "one $29 piece at 30 tables flags the $1,000 minimum")
-        await pg.fill("#other", "35")
-        check(await txt("#total") == "$1,015" and await txt("#warn") == "", "custom 35 tables clears the minimum")
-        fs = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.card-b p')).fontSize)")
-        check(fs >= 14, f"card text >= 14px ({fs})")
+        check(await txt("#total") == "$810" and "minimum" in (await txt("#warn")).lower(), "three 2-inch succulents at 30 tables flags the $1,000 minimum")
+        await pg.fill("#other", "38")
+        check(await txt("#total") == "$1,026" and await txt("#warn") == "", "custom 38 tables clears the minimum")
+        fs = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.fam-b p')).fontSize)")
+        check(fs >= 16, f"menu body text >= 16px ({fs})")
         await b.close()
     srv.terminate()
 

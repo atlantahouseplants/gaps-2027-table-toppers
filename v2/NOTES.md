@@ -1,49 +1,30 @@
 # v2: centerpiece menu — notes for Geoff
 
-The first v2 was a document. Your Dec 8 feedback was that it should be a **menu**, and this rebuild is that menu: what we offer, what each piece costs, a few table ideas by budget, and a build-your-own option.
-
 **Deliverables**
-- **Web:** `web/index.html`. It's self-contained, with no external requests, and has a live build-your-own tool.
-- **PDF:** `print/gaps-2027-centerpiece-menu.pdf`. 5 Letter pages with vector text. Page 1 works on its own.
-- **Email or social image:** `web/img/cover-anchored.jpg`.
+- **Web:** `web/index.html`. It's self-contained, with no external requests, and includes a live build-your-own tool.
+- **PDF:** `print/gaps-2027-centerpiece-menu.pdf`. 6 Letter pages with vector text. Page 1 works on its own.
+- **Internal pricing:** `PRICING.md`, with costs, margins and the rule behind the prices. **Never send it.**
 
-**Rebuild and check:** run `python3 v2/src/build_web.py && python3 v2/src/build_print.py && python3 v2/src/render_pdf.py`, then `python3 v2/src/verify.py`. The verify script runs 118 checks and all of them pass. Every price comes from `src/menu.py`, which refuses to build if a README number drifts.
+**Rebuild and check:** `python3 v2/src/photos.py && python3 v2/src/build_web.py && python3 v2/src/build_print.py && python3 v2/src/render_pdf.py`, then `python3 v2/src/verify.py`. All 137 checks pass.
 
-## Her request, and the table count
-- **Form, Nov 25:** "mini succulents and native Georgia plants in terracotta pots … approximated 120 (4 per table)." That works out to **30 tables**.
-- **Call, Dec 3:** "three individual 4" plants per table, or small centerpieces, nothing bigger."
-- **What the menu does:** 30 tables is the lead figure everywhere, with 40 alongside it. The builder also accepts any other number.
-
-## Structure
-1. **The menu.** Eight cards, each with a real photo, the size, what's in it, the price each, and the cost of one per table across 30 tables.
-2. **Four table ideas, cheapest first:**
-   - One centerpiece: **$37** a table
-   - Terracotta trio: **$54**, tagged *closest to your request*
-   - Little trio: **$87**
-   - Anchored trio: **$111**, tagged *our pick*
-
-   Each shows the per-table price and totals for 30 and 40 tables.
-3. **Build your own.** The web version has + and − buttons for each piece, a 30/40/other table count, a live total and 50% deposit, and a warning below the $1,000 minimum. The PDF version is a worksheet with each piece at ×30 and ×40 and blank boxes to fill in.
-4. **Details.** What's included, terms, the 4 steps, the honest native-plants note, after-care, and the next step.
+## What changed (Geoff, Dec 8 evening)
+- **Real greenhouse photos for every piece**, cropped only, with no background removal. The cutout/wash approach and its tooling are gone.
+- **Geoff's four renders show the table looks:** one garden bowl, bromeliad bowl, garden bowl with a 2" succulent favor at each seat, and garden bowl with two succulent dishes. Each is captioned "Illustrative render." Nothing in them is readable: the exit signs are blurred patches and the table card is blank.
+- **The menu is limited to** garden bowls (6/8/10"), succulent dishes (6/8"), bromeliad bowls (10"), garden baskets (6/8/10") and single succulents (2"/4") as the low tier.
+- **New prices with the 10% nonprofit discount already applied.** Both regular and nonprofit prices are shown. See `PRICING.md`.
+- **Delivery to the Grand Hyatt Buckhead is included.** Placement is offered only as "happy to, just ask," with no price shown. Nothing about clearing away or packing removal.
+- **A "Why we recommend ready-made pieces" band** steers her to the pre-planted dishes: the least labor for us and the best value for her.
+- **"Our pick · best value" is one 8" garden bowl per table** ($40.50, $1,215 for 30 tables).
 
 ## Decide before sending
-1. **Bromeliad bowl, $61. This price is proposed, not from the repo.** It's 2× the $30.50 Southland cost, which matches your usual markup. Southland lists it as `By Request`.
-2. **Basket prices: $29 / $40 / $51.** These come from `03-pricing-and-options.md`. The vault note in `07` says $29/$37/$62. Pick one.
-3. **Bromeliads and baskets are on the menu but not in any table idea.** Your repo notes rejected them earlier: the arched handle blocks sightlines, and the bromeliad pot is loud. Tell me if you want one in a table idea.
-4. **Native option worth asking Chris about.** Southland's current list has *Gaultheria (wintergreen), 4", $7.75, Available*. Gaultheria procumbens is a real Georgia native: evergreen, with red berries in winter. In terracotta it would answer her "native Georgia plants" ask honestly. It's not in the client copy until you confirm he can supply it in late February.
-5. **Still open from before:** a nonprofit concession, a printed card, and whether delivery is its own line. None of these appear anywhere; all prices include delivery.
-6. **Two photos to re-file.** `images/usable/dish-white.jpg` and `hero-table.jpg` are crops of the quarantined GT install. Neither is used here.
+1. **Placement fee** if she asks. I suggest $150 flat for up to 40 tables; it's not in the client copy.
+2. **Guests per table.** The favors look is priced at 8 guests per table ($112.50). If her tables seat 10, that look is $130.50 a table.
+3. **Chris:** confirm the succulent-dish and bromeliad volume and the "base price" before taking a deposit.
+4. **Native option:** Gaultheria (wintergreen) 4" at $7.75 is Available on Southland's list and is a true Georgia native. It's not offered in the copy yet.
+5. **Two photos to re-file:** `images/usable/dish-white.jpg` and `hero-table.jpg` are crops of the quarantined GT install. Neither is used.
+6. **Old numbers:** `README.md` now points to these prices. `brief/03` is left as the record of the Dec 5 numbers.
 
-## How the photos were made, and their limits
-- **Menu tiles** are the real product photos with the subject kept sharp and the greenhouse background blurred and washed toward ivory. Masks came from rembg (isnet) plus OpenCV GrabCut. Nothing was painted in or replaced. Every page carries a note saying the background is softened.
-- **Table-idea pictures** are the real pieces cut out and placed side by side, at true relative size within each idea:
-  - In the anchored trio, the two succulent bowls tuck behind the 8" dish. Their inner edges were cropped in the source photo where the teal bowl sat.
-  - The **little trio uses the 6" green dish photo three times as tiles**. That plant runs off the edge of its source photo, so it can't be cleanly cut out. A proper studio shot of a 6" green dish would fix this.
-- **Resolution:** the sources are 500–1,100 px. Small photos print at roughly 300 ppi; the cover image prints at about 220 ppi.
-- **Best next upgrade:** shoot the 6" green dish, the 10" green dish and three terracotta pots against a plain wall, about 10 minutes at Southland. Drop the files into `assets/` and rebuild.
-- **Image generation:** it returned 401 earlier, so nothing in this build is AI-generated.
-
-## Files
-- `src/`: menu data, the web and print builders, the PDF renderer, the photo tools (`tiles.py`, `lineup.py`, `cleanup.py`, `grabcut.py`, `compose.py` for the shared color grade), and `verify.py`.
-- `assets/tiles/` and `assets/cutouts/`: the processed photos the pages use, committed as outputs.
-- `previews/`: phone and desktop screenshots and the five PDF pages.
+## Photo notes
+- Product photos come from `images/reference/` and the batches, chosen to avoid readable plant tags. The basket photos show the real arched handles.
+- The 6" succulent family photo shows three real dishes, one of them in a teal bowl. Pot colors vary, and the copy says so.
+- **Sharpest next upgrade:** shoot the 2" and 4" succulents on a plain bench. The current 2" photo is a grower tray.
