@@ -27,6 +27,15 @@ staging: these are shop/greenhouse product shots, not commissioned centerpiece p
   have for tier C.
 - `sku-succulent-2in-*.jpg` (1–2/10) — inventory/tray shots. Never publish.
 
+## Batch 01 — nursery photos (tropical bowls, decorative pots, baskets)
+
+`images/batch-01/` — real greenhouse-aisle photos of the actual bowl and basket SKUs. They are
+**documentary**, not hero material (2–5/10): nursery clutter, flat light, and a "MADE IN CHINA" tag
+on one basket. They are the only real reference we have for the 8" tropical dish and the Euro
+basket, so they belong in the repo — use them at inset size or as tight crops.
+Per-file verdicts and crop guidance: `batch-01/README.md`. Contact sheet:
+`contact-sheet-batch-01.jpg`.
+
 ## What this means for design
 
 There is **no** photograph of: a banquet round set with three centerpieces at correct scale; the
