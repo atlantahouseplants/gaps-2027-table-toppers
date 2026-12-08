@@ -1,0 +1,145 @@
+{
+  "proposal_mode": "gifting_event",
+  "brand": "ahp",
+  "proposal_slug": "global-alzheimers-conference-2027",
+  "proposal_version": "v1.0",
+  "proposal_pdf_sha256": "2ea9bffd31cb1801668c1906d23846a593289ec7b3cd0917080451140e5dcaf5",
+  "client_company": "Global Alzheimer's Platform Foundation",
+  "client_name": "Amy Thompson",
+  "client_email": "athompson@globalalzplatform.org",
+  "venue": "Grand Hyatt Buckhead",
+  "event_dates": "March 1\u20133, 2027",
+  "nonprofit": true,
+  "tax_included": false,
+  "payment_terms": "50% deposit books production slot; 50% balance due on delivery (cards, ACH, or PO welcome).",
+  "due_days": 7,
+  "delivery_method": "SHARE_MANUALLY",
+  "attachments": [
+    "/home/wallg/awp-proposal-studio-gifting/dist/global-alzheimers-conference-2027/global-alzheimers-conference-2027-proposal-v1.0.pdf"
+  ],
+  "options": {
+    "option-a": {
+      "option_code": "A",
+      "option_name": "Anchored Centerpiece Trio",
+      "recommended": true,
+      "scenarios": {
+        "30_tables": {
+          "tables": 30,
+          "total_pieces": 90,
+          "per_table_usd": 111.0,
+          "order_total_cents": 333000,
+          "deposit_cents": 166500,
+          "balance_on_delivery_cents": 166500,
+          "line_items": [
+            {
+              "name": "Option A (Anchored Centerpiece Trio) \u2014 50% Production Deposit (30 tables \u00b7 90 pieces)",
+              "quantity": 1,
+              "unit_amount_cents": 166500,
+              "total_cents": 166500
+            }
+          ],
+          "note": "50% production deposit for Global Alzheimer's Platform Foundation (March 1\u20133, 2027 at Grand Hyatt Buckhead) \u2014 Option A: 1\u00d7 8\" Ceramic Tropical Dish Garden + 2\u00d7 6\" Mini Succulent Ceramic Dish (5 succulents) ($111/table \u00d7 30 tables = $3,330 total). Includes local greenhouse sourcing, hand-finishing, and white-glove ballroom table placement. Remaining 50% balance ($1,665) due on delivery. Georgia nonprofit tax-exempt certificate honored on file; sales tax excluded unless applicable."
+        },
+        "40_tables": {
+          "tables": 40,
+          "total_pieces": 120,
+          "per_table_usd": 111.0,
+          "order_total_cents": 444000,
+          "deposit_cents": 222000,
+          "balance_on_delivery_cents": 222000,
+          "line_items": [
+            {
+              "name": "Option A (Anchored Centerpiece Trio) \u2014 50% Production Deposit (40 tables \u00b7 120 pieces)",
+              "quantity": 1,
+              "unit_amount_cents": 222000,
+              "total_cents": 222000
+            }
+          ],
+          "note": "50% production deposit for Global Alzheimer's Platform Foundation (March 1\u20133, 2027 at Grand Hyatt Buckhead) \u2014 Option A: 1\u00d7 8\" Ceramic Tropical Dish Garden + 2\u00d7 6\" Mini Succulent Ceramic Dish (5 succulents) ($111/table \u00d7 40 tables = $4,440 total). Includes local greenhouse sourcing, hand-finishing, and white-glove ballroom table placement. Remaining 50% balance ($2,220) due on delivery. Georgia nonprofit tax-exempt certificate honored on file; sales tax excluded unless applicable."
+        }
+      }
+    },
+    "option-b": {
+      "option_code": "B",
+      "option_name": "Matching 6\" Ceramic Dish Trio",
+      "recommended": false,
+      "scenarios": {
+        "30_tables": {
+          "tables": 30,
+          "total_pieces": 90,
+          "per_table_usd": 87.0,
+          "order_total_cents": 261000,
+          "deposit_cents": 130500,
+          "balance_on_delivery_cents": 130500,
+          "line_items": [
+            {
+              "name": "Option B (Matching 6\" Ceramic Dish Trio) \u2014 50% Production Deposit (30 tables \u00b7 90 pieces)",
+              "quantity": 1,
+              "unit_amount_cents": 130500,
+              "total_cents": 130500
+            }
+          ],
+          "note": "50% production deposit for Global Alzheimer's Platform Foundation (March 1\u20133, 2027 at Grand Hyatt Buckhead) \u2014 Option B: 3\u00d7 6\" Ceramic Green Dish Garden ($87/table \u00d7 30 tables = $2,610 total). Includes local greenhouse sourcing, hand-finishing, and white-glove ballroom table placement. Remaining 50% balance ($1,305) due on delivery. Georgia nonprofit tax-exempt certificate honored on file; sales tax excluded unless applicable."
+        },
+        "40_tables": {
+          "tables": 40,
+          "total_pieces": 120,
+          "per_table_usd": 87.0,
+          "order_total_cents": 348000,
+          "deposit_cents": 174000,
+          "balance_on_delivery_cents": 174000,
+          "line_items": [
+            {
+              "name": "Option B (Matching 6\" Ceramic Dish Trio) \u2014 50% Production Deposit (40 tables \u00b7 120 pieces)",
+              "quantity": 1,
+              "unit_amount_cents": 174000,
+              "total_cents": 174000
+            }
+          ],
+          "note": "50% production deposit for Global Alzheimer's Platform Foundation (March 1\u20133, 2027 at Grand Hyatt Buckhead) \u2014 Option B: 3\u00d7 6\" Ceramic Green Dish Garden ($87/table \u00d7 40 tables = $3,480 total). Includes local greenhouse sourcing, hand-finishing, and white-glove ballroom table placement. Remaining 50% balance ($1,740) due on delivery. Georgia nonprofit tax-exempt certificate honored on file; sales tax excluded unless applicable."
+        }
+      }
+    },
+    "option-c": {
+      "option_code": "C",
+      "option_name": "Terracotta Trio (4\" Pots)",
+      "recommended": false,
+      "scenarios": {
+        "30_tables": {
+          "tables": 30,
+          "total_pieces": 90,
+          "per_table_usd": 54.0,
+          "order_total_cents": 162000,
+          "deposit_cents": 81000,
+          "balance_on_delivery_cents": 81000,
+          "line_items": [
+            {
+              "name": "Option C (Terracotta Trio (4\" Pots)) \u2014 50% Production Deposit (30 tables \u00b7 90 pieces)",
+              "quantity": 1,
+              "unit_amount_cents": 81000,
+              "total_cents": 81000
+            }
+          ],
+          "note": "50% production deposit for Global Alzheimer's Platform Foundation (March 1\u20133, 2027 at Grand Hyatt Buckhead) \u2014 Option C: 3\u00d7 4\" Individual Tropical or Succulent in Terracotta Pot ($54/table \u00d7 30 tables = $1,620 total). Includes local greenhouse sourcing, hand-finishing, and white-glove ballroom table placement. Remaining 50% balance ($810) due on delivery. Georgia nonprofit tax-exempt certificate honored on file; sales tax excluded unless applicable."
+        },
+        "40_tables": {
+          "tables": 40,
+          "total_pieces": 120,
+          "per_table_usd": 54.0,
+          "order_total_cents": 216000,
+          "deposit_cents": 108000,
+          "balance_on_delivery_cents": 108000,
+          "line_items": [
+            {
+              "name": "Option C (Terracotta Trio (4\" Pots)) \u2014 50% Production Deposit (40 tables \u00b7 120 pieces)",
+              "quantity": 1,
+              "unit_amount_cents": 108000,
+              "total_cents": 108000
+            }
+          ],
+          "note": "50% production deposit for Global Alzheimer's Platform Foundation (March 1\u20133, 2027 at Grand Hyatt Buckhead) \u2014 Option C: 3\u00d7 4\" Individual Tropical or Succulent in Terracotta Pot ($54/table \u00d7 40 tables = $2,160 total). Includes local greenhouse sourcing, hand-finishing, and white-glove ballroom table placement. Remaining 50% balance ($1,080) due on delivery. Georgia nonprofit tax-exempt certificate honored on file; sales tax excluded unless applicable."
+        }
+      }
+    }
+  }
+}

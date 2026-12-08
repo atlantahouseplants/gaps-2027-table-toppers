@@ -1,0 +1,105 @@
+{
+  "proposal_mode": "gifting_event",
+  "slug": "global-alzheimers-conference-2027",
+  "brand": "ahp",
+  "meta": {
+    "title": "Living Table Centerpieces for Your Annual Conference",
+    "subtitle": "Three finished centerpiece options for your banquet tables — sourced from our local Atlanta greenhouse, hand-delivered and placed on every table before your opening session, and ready for guests to carry home.",
+    "proposal_date": "December 2026",
+    "version": "v1.0",
+    "hero_caption": "Planted ceramic succulent and foliage bowls — the exact finished look sized for conference banquet tables."
+  },
+  "client": {
+    "company": "Global Alzheimer's Platform Foundation",
+    "contact_name": "Amy Thompson",
+    "contact_title": "Office Manager / Executive Assistant",
+    "contact_email": "athompson@globalalzplatform.org",
+    "venue": "Grand Hyatt Buckhead",
+    "property_address": "Grand Hyatt Buckhead · Atlanta, GA",
+    "event_name": "Annual Conference — Living Table Centerpieces",
+    "event_dates": "March 1–3, 2027",
+    "nonprofit": true
+  },
+  "hero_image": "catalog/images/gifting/hero-ceramic-dish-trio.jpg",
+  "table_counts": {
+    "default": 30,
+    "alt": 40,
+    "min": 15,
+    "max": 60,
+    "presets": [25, 30, 35, 40]
+  },
+  "options": [
+    {
+      "id": "option-a",
+      "code": "A",
+      "name": "Anchored Centerpiece Trio",
+      "short_name": "Anchored Trio",
+      "badge": "RECOMMENDED · WHAT WE'D DO",
+      "recommended": true,
+      "tagline": "One 8\" ceramic tropical dish garden anchoring the center, flanked by two 6\" mini succulent ceramic dishes.",
+      "best_for": "Strongest banquet-table presence & conversation sightlines at a balanced budget",
+      "consultative_note": "This is the shape we recommend for banquet rounds — one taller 8\" tropical ceramic centerpiece anchors the table while two low 6\" succulent bowls add rich texture without blocking eye contact across the table.",
+      "diagram_layout": "trio_center",
+      "diagram_caption": "Banquet Round (Illustrative Layout) — 1× 8\" tropical dish anchored with 2× 6\" succulent dishes",
+      "expected_per_table": 111,
+      "expected_baseline_total": 3330,
+      "items": [
+        {
+          "sku_id": "dish-garden-8",
+          "quantity_per_table": 1
+        },
+        {
+          "sku_id": "succulent-dish-6",
+          "quantity_per_table": 2
+        }
+      ]
+    },
+    {
+      "id": "option-b",
+      "code": "B",
+      "name": "Matching 6\" Ceramic Dish Trio",
+      "short_name": "Matching 6\" Trio",
+      "badge": "BEST BANG FOR YOUR BUCK",
+      "recommended": false,
+      "tagline": "Three coordinated 6\" ceramic green dish gardens clustered cleanly at the center of every table.",
+      "best_for": "Full three-piece ceramic look at $24 less per table ($720 savings across 30 tables)",
+      "consultative_note": "Delivers the same three-bowl ceramic presence and lush greenery as Option A at a friendlier budget ($87/table). Want a mix of succulents? Swap any 6\" green dish to a 6\" mini succulent dish for +$8 per piece.",
+      "diagram_layout": "trio_matching",
+      "diagram_caption": "Banquet Round (Illustrative Layout) — 3× 6\" matching ceramic green dish gardens clustered",
+      "expected_per_table": 87,
+      "expected_baseline_total": 2610,
+      "items": [
+        {
+          "sku_id": "dish-garden-6",
+          "quantity_per_table": 3
+        }
+      ]
+    },
+    {
+      "id": "option-c",
+      "code": "C",
+      "name": "Terracotta Trio (4\" Pots)",
+      "short_name": "4\" Terracotta Trio",
+      "badge": "BUDGET-CONSCIOUS · ORIGINAL SKETCH",
+      "recommended": false,
+      "tagline": "Three individual 4\" tropical foliage plants and succulents hand-potted in classic clay terracotta pots.",
+      "best_for": "Closest match to your original 4\" terracotta sketch at the lowest event budget",
+      "consultative_note": "Honors your 4\" terracotta sketch and keeps the total budget lean ($54/table). Honest heads-up: three individual 4\" pots read lighter in visual presence on a full banquet round than our multi-plant ceramic dish trios above, though they are very easy for guests to carry home.",
+      "diagram_layout": "trio_terracotta",
+      "diagram_caption": "Banquet Round (Illustrative Layout) — 3× 4\" individual terracotta pots clustered",
+      "expected_per_table": 54,
+      "expected_baseline_total": 1620,
+      "items": [
+        {
+          "sku_id": "potted-4in-terracotta",
+          "quantity_per_table": 3
+        }
+      ]
+    }
+  ],
+  "seasonal_note": {
+    "title": "On Georgia Native Plants in Early March",
+    "body": "Early March is still late winter in Atlanta, so most outdoor Georgia native perennials are dormant plugs or bare stems rather than full centerpieces. To ensure every table looks lush under ballroom lighting — and thrives indoors after attendees take pieces home — we plant with greenhouse-fresh indoor tropical greenery (aglaonema, pothos, croton, palms, and ferns) alongside sculptural succulents, weaving in any fresh Georgia-grown seasonal accents looking best that week."
+  },
+  "revision_history": []
+}

@@ -1,0 +1,38 @@
+# Image inventory and verdicts
+
+Scored as a hero image for a **premium nonprofit conference proposal**. Every file here is real
+photography we hold — nothing is stock or AI-generated. The problem is not authenticity, it is
+staging: these are shop/greenhouse product shots, not commissioned centerpiece photography.
+
+## `images/usable/` — the seven worth building with
+
+| File | Score | What it shows | Flaw to design around |
+|---|---|---|---|
+| `hero-bowls.jpg` | 9/10 | Three succulent bowls grouped on a surface | Grouped display, not a single table setting; some surface context |
+| `mini-succulent.jpg` | 9/10 | Compact mixed succulent bowl, correct scale for a table | Background clutter; not isolated |
+| `dish-white.jpg` | 8/10 | Compact tropical dish (grasses + anthurium) in a white pot | Office background visible |
+| `succulent-hero.jpg` | 7/10 | Tight succulent close-up (haworthia) | Too tight to show container or placement |
+| `dish-brown.jpg` | 7/10 | Tropical mix in a textured brown pot | Background plants; uneven light |
+| `dish-bronze.jpg` | 6/10 | Close tropical foliage, variegated | Crop hides the container; yellowing on some leaves |
+| `hero-table.jpg` | 7/10 | Tropical grass + anthurium dish, table height | Darker, similar to `dish-white` but less clean |
+
+## `images/reference/` — context only, do not hero
+
+- `v1-used-*.jpg` — the five images the current v1.0 actually embeds.
+- `sku-succulent-dish-6.jpg` (7/10 — genuinely usable, but tighter crop than `mini-succulent`).
+- `sku-succulent-garden-8.jpg` (5/10 — cluttered, plants read wild not gift-ready).
+- `sku-dish-garden-6/8/10.jpg` (2/10) — tropicals in decorative pots in a greenhouse, cluttered.
+- `sku-euro-basket-6/8/10.jpg` (3/10) — wicker baskets, wrong container for this brief.
+- `sku-potted-4in-terracotta.jpg` (5/10) — several 4" terracotta pots; the only visual reference we
+  have for tier C.
+- `sku-succulent-2in-*.jpg` (1–2/10) — inventory/tray shots. Never publish.
+
+## What this means for design
+
+There is **no** photograph of: a banquet round set with three centerpieces at correct scale; the
+three tiers side by side; a guest carrying a piece home; or a styled table under ballroom light.
+The v1.0 leans on diagrams for layout because photography cannot carry it.
+
+Do not paper over that with stock. Either use the seven real images with honest captions and let
+typography + diagrams carry the layout, or generate/commission the missing views (see
+`IMAGE-BRIEF.md`) and label them as illustrative renders, not photographs of the client's event.
