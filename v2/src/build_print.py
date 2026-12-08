@@ -1,285 +1,242 @@
-"""Print edition: six US-Letter pages, stationery feel, built from the same content.
-Writes v2/print/print.html; render_pdf.py turns it into the PDF.
-"""
-import pathlib
-import sys
-
+"""Print edition: five US-Letter pages from the same menu data. Writes v2/print/print.html."""
+import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from content import *  # noqa
-from diagrams import table_svg, DIAGRAM_CSS
-from build import fonts_css, ROOT_CSS, MARK, tier_items_html
+from menu import *  # noqa
+from build_web import font_face, MARK, esc, contents
 
-V2 = pathlib.Path("v2")
+OUT = pathlib.Path("v2/print")
+IMG = "../web/img/"
 
-
-def pfig(name, cls="", w=None):
-    style = f' style="width:{w}"' if w else ""
-    return (f'<figure class="ph {cls}"{style}><img src="../web/img/{name}.jpg" alt="{ALT[name]}">'
-            f'<figcaption>{CAPTIONS[name]}</figcaption></figure>')
+CSS = """
+:root{--forest:#1B3A2F;--ivory:#F6F2E9;--linen:#EEE7DA;--stage:rgb(240,231,216);--clay:#B07A55;--gold:#B08D57;--ink:#22201D;--muted:#6A665C;--rule:#DED5C5;
+--serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",Helvetica,Arial,sans-serif}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:400 11pt/1.45 var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum"}
+.page{width:8.5in;height:11in;padding:.55in .65in .5in;display:flex;flex-direction:column;overflow:hidden;break-after:page}
+.page>*{flex-shrink:0}
+.page:last-child{break-after:auto}
+.ivory{background:var(--ivory)} .white{background:#fff}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--forest);margin:0;line-height:1.04}
+h1{font-size:40pt;letter-spacing:-.01em}
+h2{font-size:30pt;margin-bottom:6pt}
+h3{font-size:19pt}
+h4{font-size:15pt}
+p{margin:0 0 6pt}
+.kicker{font-size:10pt;font-weight:600;color:var(--clay);margin-bottom:6pt}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10pt;border-bottom:.6pt solid var(--rule);margin-bottom:18pt}
+.brand{display:flex;align-items:center;gap:7pt;font-weight:600;color:var(--forest);font-size:10.5pt}
+.mark{width:22pt;height:22pt}
+.for{font-size:8.5pt;color:var(--muted);text-align:right;line-height:1.35}
+.foot{margin-top:auto;padding-top:8pt;border-top:.6pt solid var(--rule);display:flex;justify-content:space-between;font-size:8pt;color:var(--muted)}
+/* cover */
+.lede{font-size:12pt;line-height:1.45;max-width:33em;margin-top:8pt}
+.cover-img{margin:12pt 0 0;background:var(--stage);border-radius:6pt;overflow:hidden;flex:none}
+.cover-img img{display:block;height:2.75in;width:auto;margin:0 auto;padding-top:8pt}
+.cover-img figcaption{font-size:8.5pt;color:var(--muted);padding:0 10pt 7pt;text-align:center}
+.glance{width:100%;border-collapse:collapse;margin-top:14pt}
+.glance th,.glance td{padding:3.5pt 0;border-bottom:.6pt solid var(--rule);text-align:right;vertical-align:baseline}
+.glance thead th{font-size:8.5pt;font-weight:600;color:var(--muted);border-bottom:.8pt solid var(--forest);padding-top:0}
+.glance th:first-child,.glance td:first-child{text-align:left}
+.glance tbody td:first-child{font-size:11pt}
+.glance tbody td:first-child b{font-family:var(--serif);font-weight:400;font-size:14pt;color:var(--forest);margin-right:6pt}
+.glance small{display:block;color:var(--muted);font-size:9pt}
+.glance td.num{font-size:13pt;color:var(--forest);font-weight:500;padding-left:14pt;white-space:nowrap}
+.pill{display:inline-block;font-size:7.5pt;font-weight:600;border-radius:10pt;padding:1pt 6pt;background:var(--linen);color:var(--forest);vertical-align:3pt}
+.pill.pick{background:var(--forest);color:var(--ivory)}
+.fine{font-size:8.5pt;color:var(--muted);margin-top:6pt}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;margin-top:8pt;padding:0;list-style:none;counter-reset:h}
+.how li{background:#fff;border-radius:5pt;padding:6pt 9pt;font-size:9pt;line-height:1.4;counter-increment:h}
+.how li::before{content:counter(h)". ";font-weight:600;color:var(--forest)}
+/* menu */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10pt;margin-top:4pt}
+.card{background:var(--ivory);border-radius:6pt;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
+.card-b{padding:8pt 9pt 9pt;display:flex;flex-direction:column;flex:1}
+.fam{font-size:7.5pt;font-weight:600;color:var(--clay);margin:0}
+.card h4{font-size:14pt;margin:1pt 0 3pt}
+.card p.d{font-size:8.5pt;line-height:1.35;color:var(--ink)}
+.price{margin-top:auto;display:flex;align-items:baseline;gap:4pt;flex-wrap:wrap}
+.big{font-size:20pt;font-weight:500;color:var(--forest)}
+.each{font-size:8.5pt;color:var(--muted)}
+.mto{font-size:7pt;color:var(--clay);border:.6pt solid var(--clay);border-radius:8pt;padding:0 4pt;margin-left:auto}
+.x30{font-size:8pt;color:var(--muted);margin:2pt 0 0}
+.sizes{margin-top:auto;display:flex;gap:7pt;flex-wrap:wrap;align-items:baseline;font-size:8pt;color:var(--muted)}
+.sizes b{font-size:15pt;font-weight:500;color:var(--forest)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:24pt;align-items:end;margin-bottom:8pt}
+.intro p{font-size:10pt;color:var(--muted);margin:0}
+.note{font-size:8.5pt;color:var(--muted);margin-top:10pt}
+/* looks */
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-top:6pt}
+.look{border:.6pt solid var(--rule);border-radius:7pt;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.look.pick{border:1.4pt solid var(--forest)}
+.look figure{margin:0;background:var(--stage)}
+.look figure img{display:block;width:100%;aspect-ratio:1200/640;object-fit:cover;object-position:50% 85%}
+.look figcaption{font-size:8pt;color:var(--muted);text-align:center;padding:0 8pt 5pt;margin-top:-4pt}
+.look-b{padding:7pt 10pt 8pt;display:flex;flex-direction:column;flex:1}
+.look-h{display:flex;align-items:center;gap:7pt;margin-bottom:4pt}
+.look-b p{font-size:9pt;line-height:1.35;margin-bottom:4pt}
+.look-b p.alt{font-size:8.5pt;color:var(--muted)}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;padding-top:6pt;border-top:.6pt solid var(--rule)}
+.tot dt{font-size:7.5pt;color:var(--muted)} .tot dd{margin:0;font-size:15pt;font-weight:500;color:var(--forest)}
+dl{margin:0}
+/* worksheet */
+.ws{width:100%;border-collapse:collapse;margin-top:8pt}
+.ws th,.ws td{padding:3pt 6pt;border-bottom:.6pt solid var(--rule);text-align:right;vertical-align:middle;font-size:10pt}
+.ws thead th{font-size:8pt;font-weight:600;color:var(--muted);border-bottom:.8pt solid var(--forest)}
+.ws th:first-child,.ws td:first-child{text-align:left;padding-left:0}
+.ws td.n{display:flex;align-items:center;gap:7pt}
+.ws td.n img{width:22pt;height:22pt;border-radius:3pt;object-fit:cover}
+.ws td.n span{color:var(--forest);font-weight:500}
+.box{display:inline-block;width:30pt;height:15pt;border:.8pt solid var(--forest);border-radius:3pt;vertical-align:middle}
+.ws td.num{white-space:nowrap}
+.ws tfoot td{border-bottom:0;padding-top:9pt;font-weight:600;color:var(--forest)}
+.ex{margin-top:14pt;display:grid;grid-template-columns:1fr 1fr;gap:6pt 22pt}
+.ex div{display:flex;justify-content:space-between;gap:10pt;padding:5pt 0;border-bottom:.6pt solid var(--rule);font-size:9.5pt}
+.ex div span:last-child{white-space:nowrap;color:var(--forest);font-weight:500}
+.math{background:var(--ivory);border-radius:6pt;padding:9pt 12pt;font-size:10pt;margin-top:10pt}
+/* details */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20pt;margin-top:6pt}
+.three h3{font-size:16pt;margin-bottom:6pt}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:5pt 0 5pt 15pt;position:relative;border-bottom:.6pt solid var(--rule);font-size:10pt}
+.ticks li::before{content:"";position:absolute;left:1pt;top:9pt;width:7pt;height:3.5pt;border-left:1.1pt solid var(--forest);border-bottom:1.1pt solid var(--forest);transform:rotate(-45deg)}
+.terms div{padding:5pt 0;border-bottom:.6pt solid var(--rule);font-size:10pt}
+.terms dt{display:inline;font-weight:600;color:var(--forest)} .terms dd{display:inline;margin:0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;padding:5pt 0 5pt 18pt;position:relative;border-bottom:.6pt solid var(--rule);font-size:10pt}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5pt;font-weight:600;color:var(--clay)}
+.steps b{color:var(--forest)}
+.close{display:grid;grid-template-columns:1.2fr 1fr;gap:18pt;margin-top:20pt}
+.season{background:var(--linen);border-radius:7pt;padding:14pt 16pt}
+.season h3{font-size:17pt;margin-bottom:6pt}
+.season p{font-size:10pt}
+.next{background:var(--forest);color:var(--ivory);border-radius:7pt;padding:16pt}
+.next h3{color:var(--ivory);font-size:19pt;margin-bottom:8pt}
+.next p{color:#E6E0D2;font-size:10pt}
+.next .c{margin-top:8pt;padding-top:8pt;border-top:.6pt solid rgba(246,242,233,.3);font-size:10pt;line-height:1.7}
+"""
 
 
 def head(right):
-    return (f'<header class="ph-head"><div class="brand">{MARK}<span>{BRAND["name"]}</span></div>'
-            f'<div class="rt">{right}</div></header>')
+    return f'<header class="top"><div class="brand">{MARK}<span>{BRAND["name"]}</span></div><div class="for">{right}</div></header>'
 
 
-def foot(n):
-    return (f'<footer class="pf"><span>{BRAND["phone"]} · {BRAND["email"]} · {BRAND["site"]}</span>'
-            f'<span class="num">{n} / 6</span></footer>')
+def foot(n, total=5):
+    return f'<footer class="foot"><span>{BRAND["phone"]} · {BRAND["email"]} · {BRAND["site"]}</span><span class="num">{n} / {total}</span></footer>'
 
 
-def build_print():
-    A, B, C_ = TIERS
+def build():
+    def pill(tag):
+        if not tag:
+            return ""
+        return f'<span class="pill{" pick" if tag == "Our pick" else ""}">{esc(tag)}</span>'
 
-    summary_rows = "".join(
-        f'<tr class="{"rec" if t["recommended"] else ""}"><th scope="row"><span class="code">{t["code"]}</span> {t["name"]}'
-        f'{"<em> · recommended</em>" if t["recommended"] else ""}<small>{t["summary"]}</small></th>'
-        f'<td class="num">{money(per_table(t))}</td><td class="num">{money(total(t,30))}</td>'
-        f'<td class="num">{money(total(t,40))}</td></tr>' for t in TIERS)
+    glance = "".join(
+        f'<tr><td><b>{esc(l["name"])}</b>{pill(l["tag"])}<small>{esc(contents(l["items"]))}</small></td>'
+        f'<td class="num">{money(per_table(l["items"]))}</td><td class="num">{money(per_table(l["items"])*30)}</td>'
+        f'<td class="num">{money(per_table(l["items"])*40)}</td></tr>' for l in LOOKS)
 
-    cols = "".join(f"""
-<div class="col{' rec' if t['recommended'] else ''}">
-  <div class="dgw">{table_svg(t['id'], f"Option {t['code']} overhead layout")}</div>
-  <p class="eyebrow"><b>Option {t['code']}</b> · {t['label']}</p>
-  <h3>{t['name']}</h3>
-  {tier_items_html(t)}
-  <p class="pt"><span class="num">{money(per_table(t))}</span> per table</p>
-  <p class="pt2 num">30 tables {money(total(t,30))}<br>40 tables {money(total(t,40))}</p>
-</div>""" for t in TIERS)
+    cards = []
+    seen = False
+    for p in PIECES:
+        if p.get("family") == "basket":
+            if seen:
+                continue
+            seen = True
+            b = [x for x in PIECES if x.get("family") == "basket"]
+            sz = "".join(f'<span>{x["size"]} <b class="num">{money(x["price"])}</b></span>' for x in b)
+            cards.append(f'<article class="card"><img src="{IMG}basket.jpg" alt="Basket garden"><div class="card-b"><p class="fam">Baskets</p>'
+                         f'<h4>Basket garden</h4><p class="d">{esc(b[0]["blurb"])}</p><div class="sizes">{sz}</div><p class="x30">Three sizes · priced each</p></div></article>')
+            continue
+        fam = {"Succulent dishes": "Succulents", "Green plant dishes": "Green plants", "Single plants": "Single plants", "Baskets and bromeliads": "Bromeliads"}[p["group"]]
+        mto = '<span class="mto">Made to order</span>' if p["mto"] else ""
+        cards.append(f'<article class="card"><img src="{IMG}{p["tile"]}.jpg" alt="{esc(p["size"])} {esc(p["name"])}"><div class="card-b"><p class="fam">{fam}</p>'
+                     f'<h4>{esc(p["size"])} {esc(p["name"].lower())}</h4><p class="d">{esc(p["blurb"])}</p>'
+                     f'<div class="price"><span class="big num">{money(p["price"])}</span><span class="each">each</span>{mto}</div>'
+                     f'<p class="x30 num">One per table · 30 tables {money(p["price"]*30)}</p></div></article>')
 
-    dep_rows = "".join(
-        f'<tr><th scope="row">{n} tables</th><td class="num">{money(total(A,n))}</td><td class="num">{money(total(A,n)//2)}</td>'
-        f'<td class="num">{money(total(A,n)-total(A,n)//2)}</td></tr>' for n in (30, 40))
+    looks = "".join(f'''<article class="look{" pick" if l["tag"]=="Our pick" else ""}"><figure><img src="{IMG}lineup-{l["id"]}.jpg" alt="{esc(contents(l["items"]))}"><figcaption>{esc(contents(l["items"]))}</figcaption></figure>
+<div class="look-b"><div class="look-h"><h3>{esc(l["name"])}</h3>{('<span class="pill' + (' pick' if l["tag"]=="Our pick" else '') + '">' + esc(l["tag"]) + '</span>') if l["tag"] else ''}</div>
+<p>{esc(l["line"])}</p>{('<p class="alt">' + esc(l["alt"]) + '</p>') if l["alt"] else ''}
+<dl class="tot"><div><dt>Per table</dt><dd class="num">{money(per_table(l["items"]))}</dd></div><div><dt>30 tables</dt><dd class="num">{money(per_table(l["items"])*30)}</dd></div><div><dt>40 tables</dt><dd class="num">{money(per_table(l["items"])*40)}</dd></div></dl></div></article>''' for l in LOOKS)
 
-    def half(t, photo, text):
-        return f"""
-<div class="half">
-  <div class="half-dg">{table_svg(t['id'], f"Option {t['code']} overhead layout")}</div>
-  <div class="half-tx">
-    <p class="eyebrow"><b>Option {t['code']}</b> · {t['label']}</p>
-    <h2 class="h2s">{t['name']}</h2>
-    {tier_items_html(t)}
-    <div class="tx">{text}</div>
-    <dl class="mt"><div><dt>Per table</dt><dd class="num">{money(per_table(t))}</dd></div>
-      <div><dt>30 tables</dt><dd class="num">{money(total(t,30))}</dd></div>
-      <div><dt>40 tables</dt><dd class="num">{money(total(t,40))}</dd></div></dl>
-  </div>
-  <div class="half-ph">{photo}</div>
-</div>"""
+    ws = "".join(f'<tr><td class="n"><img src="{IMG}{p["tile"]}.jpg" alt=""><span>{esc(p["size"])} {esc(p["name"].lower())}</span></td>'
+                 f'<td class="num">{money(p["price"])}</td><td class="num">{money(p["price"]*30)}</td><td class="num">{money(p["price"]*40)}</td>'
+                 f'<td><span class="box"></span></td></tr>' for p in PIECES)
+    ex = "".join(f'<div><span>{esc(n)}</span><span class="num">{money(per_table(it))} · {money(per_table(it)*30)} for 30</span></div>' for n, it in BUILD_EXAMPLES)
+    included = "".join(f"<li>{esc(x)}</li>" for x in INCLUDED)
+    terms = "".join(f"<div><dt>{esc(a)}.</dt> <dd>{esc(b)}</dd></div>" for a, b in TERMS)
+    steps = "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in STEPS)
 
-    included = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in INCLUDED)
-    terms = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in TERMS)
-    steps = "".join(f'<li><span class="n num">0{i}</span><h4>{a}</h4><p>{b}</p></li>' for i, (a, b) in enumerate(TIMELINE, 1))
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Table centerpieces — {esc(CLIENT['org'])}</title>
+<style>{font_face('../web/fonts/')}{CSS}</style></head><body>
 
-    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>{CLIENT['org']} — Living table centerpieces — {BRAND['name']}</title>
-<style>
-{fonts_css('../web/fonts/')}
-{ROOT_CSS}
-{DIAGRAM_CSS}
-@page{{size:8.5in 11in;margin:0}}
-*{{box-sizing:border-box}}
-html,body{{margin:0;padding:0}}
-body{{font:400 11pt/1.5 var(--sans);color:var(--forest);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.num{{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum"}}
-.page{{width:8.5in;height:11in;padding:.62in .75in .6in;position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}}
-.page:last-child{{page-break-after:auto;break-after:auto}}
-.ivory{{background:var(--ivory)}} .white{{background:#fff}}
-h1,h2,h3,h4{{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04}}
-h1{{font-size:44pt;letter-spacing:-.01em}}
-h2{{font-size:32pt;margin-bottom:8pt}}
-.h2s{{font-size:24pt;margin:2pt 0 6pt}}
-h3{{font-size:19pt;margin:2pt 0 6pt}}
-h4{{font-size:15pt;margin:4pt 0 3pt}}
-p{{margin:0 0 7pt}}
-.eyebrow{{font:600 8pt/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:5pt}}
-.eyebrow b{{color:var(--forest);font-weight:600}}
-.ph-head{{display:flex;justify-content:space-between;align-items:center;padding-bottom:9pt;border-bottom:.6pt solid var(--rule);margin-bottom:20pt}}
-.brand{{display:flex;align-items:center;gap:7pt;font:600 10pt var(--sans);letter-spacing:.02em}}
-.mark{{width:20pt;height:20pt}}
-.rt{{font-size:8.5pt;color:var(--muted);text-align:right;line-height:1.4}}
-.pf{{margin-top:auto;padding-top:8pt;border-top:.6pt solid var(--rule);display:flex;justify-content:space-between;font-size:8pt;color:var(--muted)}}
-figure{{margin:0}}
-figcaption{{font-size:8.5pt;line-height:1.4;color:var(--muted);margin-top:5pt}}
-figcaption::before{{content:"";display:inline-block;width:10pt;border-top:.6pt solid var(--gold);vertical-align:middle;margin-right:5pt}}
-.ph img{{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:4/3}}
-.ph.wide img{{aspect-ratio:2/1}}
-.ph.native img{{aspect-ratio:auto}}
-.lede{{font-size:12.5pt;line-height:1.5;color:var(--char);max-width:30em;margin-top:10pt}}
-.items{{list-style:none;padding:0;margin:4pt 0 8pt;border-top:.6pt solid var(--rule)}}
-.items li{{display:grid;grid-template-columns:1.9em 1fr auto;gap:4pt;padding:4pt 0;border-bottom:.6pt solid var(--rule);font-size:10pt;color:var(--char);line-height:1.35}}
-.items .q{{color:var(--gold);font-weight:600}} .items .v{{color:var(--muted)}}
-/* p1 */
-.hero img{{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%}}
-.sum{{width:100%;border-collapse:collapse;margin-top:12pt}}
-.sum thead th{{font:600 7.5pt var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:right;padding:0 0 4pt;border-bottom:.8pt solid var(--forest)}}
-.sum thead th:first-child{{text-align:left}}
-.sum tbody th{{text-align:left;font-weight:600;font-size:11pt;padding:6pt 10pt 6pt 0;border-bottom:.6pt solid var(--rule);vertical-align:top}}
-.sum tbody th em{{font-style:normal;font-weight:500;color:var(--gold);font-size:8pt;letter-spacing:.1em;text-transform:uppercase}}
-.sum tbody th small{{display:block;font-weight:400;font-size:9pt;color:var(--muted);margin-top:1pt}}
-.sum .code{{display:inline-block;width:14pt;color:var(--gold)}}
-.sum td{{text-align:right;padding:6pt 0 6pt 12pt;border-bottom:.6pt solid var(--rule);font-size:12pt;vertical-align:top;white-space:nowrap}}
-.sum tr.rec th,.sum tr.rec td{{border-bottom-color:var(--forest)}}
-.sum tr.rec td:nth-child(2){{font-weight:600}}
-.fine{{font-size:8.5pt;color:var(--muted);margin-top:6pt}}
-.facts{{display:grid;grid-template-columns:repeat(4,1fr);gap:10pt;margin-top:14pt}}
-.facts dt{{font:600 7pt var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}}
-.facts dd{{margin:2pt 0 0;font-size:10pt;color:var(--char)}}
-dl{{margin:0}}
-/* p2 */
-.cols{{display:grid;grid-template-columns:repeat(3,1fr);gap:14pt;margin-top:14pt}}
-.col{{border-top:.8pt solid var(--rule);padding-top:10pt}}
-.col.rec{{border-top:2pt solid var(--gold)}}
-.dgw{{width:92%;margin:0 auto 6pt}}
-.pt{{font-size:10pt;color:var(--muted);margin:6pt 0 2pt}} .pt .num{{font:500 22pt/1 var(--sans);color:var(--forest);margin-right:3pt}}
-.pt2{{font-size:10pt;color:var(--char);line-height:1.5}}
-.note{{font-size:9.5pt;color:var(--muted);border-left:1.2pt solid var(--gold);padding-left:9pt;margin-top:10pt}}
-/* p3 */
-.a-grid{{display:grid;grid-template-columns:1.35fr 1fr;gap:24pt;margin-top:4pt}}
-.why{{font:400 15pt/1.32 var(--serif);color:var(--forest);margin:6pt 0 12pt}}
-table.price{{width:100%;border-collapse:collapse;margin:10pt 0 4pt}}
-table.price th,table.price td{{text-align:left;padding:5pt 0;border-bottom:.6pt solid var(--rule);font-weight:400;font-size:11pt}}
-table.price thead th{{font:600 7.5pt var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);border-bottom:.8pt solid var(--forest)}}
-table.price .num{{text-align:right}}
-table.price tbody td:nth-child(2){{font-weight:600}}
-.stack{{display:grid;gap:14pt;justify-items:start}}
-.pair{{display:grid;gap:12pt}}
-.pair figure figcaption{{max-width:2.6in}}
-/* p4 */
-.half{{display:grid;grid-template-columns:1.55in 1fr 2.15in;gap:16pt;padding:12pt 0 14pt;border-top:.8pt solid var(--rule)}}
-.half + .half{{margin-top:6pt}}
-.half-dg{{padding-top:22pt}}
-.tx{{font-size:10.5pt;color:var(--char)}}
-.tx .caveat{{display:block;border-left:1.2pt solid var(--clay);padding-left:8pt}}
-.mt{{display:grid;grid-template-columns:repeat(3,1fr);border-top:.8pt solid var(--forest);margin-top:8pt}}
-.mt div{{padding-top:5pt}} .mt dt{{font:600 7pt var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}}
-.mt dd{{margin:2pt 0 0;font:500 15pt/1.1 var(--sans)}}
-/* p5 */
-.two{{display:grid;grid-template-columns:1fr 1fr;gap:26pt;margin-top:8pt}}
-.checks{{list-style:none;padding:0;margin:0}}
-.checks li{{padding:7pt 0 7pt 18pt;border-bottom:.6pt solid var(--rule);position:relative;color:var(--char)}}
-.checks li::before{{content:"";position:absolute;left:1pt;top:11pt;width:8pt;height:4pt;border-left:1.1pt solid var(--forest);border-bottom:1.1pt solid var(--forest);transform:rotate(-45deg)}}
-.checks strong{{color:var(--forest);font-weight:600}}
-.terms div{{display:grid;grid-template-columns:6.3em 1fr;gap:6pt;padding:7pt 0;border-bottom:.6pt solid var(--rule)}}
-.terms dt{{font:600 7.5pt/2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}}
-.terms dd{{margin:0;color:var(--char)}}
-.steps{{list-style:none;padding:0;margin:24pt 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}}
-.steps li{{border-top:.8pt solid var(--forest);padding:9pt 12pt 0 0;position:relative}}
-.steps li::before{{content:"";position:absolute;top:-3.4pt;left:0;width:6pt;height:6pt;border-radius:50%;background:var(--gold)}}
-.steps .n{{font:600 8pt var(--sans);letter-spacing:.12em;color:var(--gold)}}
-.steps p{{font-size:10pt;color:var(--char)}}
-.band{{margin-top:22pt;display:grid;grid-template-columns:1fr 1.25fr;gap:18pt;align-items:end}}
-/* p6 */
-.close{{display:grid;grid-template-columns:1.25fr 1fr;gap:26pt;margin-top:6pt}}
-.ga p{{color:var(--char);font-size:11pt}}
-.next{{background:var(--forest);color:var(--ivory);padding:18pt 18pt 16pt}}
-.next .eyebrow{{color:var(--gold)}}
-.next h3{{color:var(--ivory);font-size:21pt;margin:3pt 0 9pt}}
-.next p{{color:#ECE6D9}}
-.contact{{font-size:10.5pt;line-height:1.75;margin-top:12pt;padding-top:10pt;border-top:.6pt solid rgba(246,242,233,.3)}}
-.sc{{font:600 7.5pt var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}}
-.care{{margin-top:14pt;padding-top:10pt;border-top:.6pt solid var(--rule)}}
-.sig{{margin-top:20pt;font:400 13pt/1.4 var(--serif);color:var(--forest)}}
-</style></head><body>
-
-<!-- 1 · cover: stands alone -->
 <section class="page ivory">
-  {head(f"Prepared for {CLIENT['contact']}<br>{CLIENT['org']}")}
-  <p class="eyebrow">Table centerpieces · {CLIENT['event']} · {CLIENT['dates']}</p>
-  <h1>Three living pieces<br>on every table.</h1>
-  <p class="lede">Low planted centerpieces for your banquet rounds at the {CLIENT['venue']} — grown in Atlanta, placed on every table before the opening session, and easy for guests to carry home. Three options; the choice is yours.</p>
-  <figure class="hero" style="margin-top:12pt"><img src="../web/img/hero-illustrative.svg" alt="Illustrative render of Option A on a banquet round.">
-    <figcaption>{CAPTIONS['hero']}</figcaption></figure>
-  <table class="sum">
-    <thead><tr><th scope="col">Three pieces per table</th><th scope="col">Per table</th><th scope="col">30 tables</th><th scope="col">40 tables</th></tr></thead>
-    <tbody>{summary_rows}</tbody>
-  </table>
-  <p class="fine">Every price includes hand delivery to the Grand Hyatt Buckhead, placement on every table and removal of all packing. Sales tax not included. 50% deposit books production; balance on delivery. Table count to be confirmed — see page 2.</p>
+  {head(f"Prepared for {esc(CLIENT['contact'])}<br>{esc(CLIENT['org'])}")}
+  <p class="kicker">Your annual conference · {CLIENT['venue']} · {CLIENT['dates']}</p>
+  <h1>Living centerpieces<br>for your tables</h1>
+  <p class="lede">A short menu of plants and planted dishes from our Atlanta grower, four table ideas at different budgets, and a simple way to build your own. Every price includes delivery to the {CLIENT['venue']} and placement on every table.</p>
+  <figure class="cover-img"><img src="{IMG}cover-anchored.jpg" alt="Our pick: one 8-inch green dish garden with two 6-inch succulent dishes.">
+    <figcaption>Our pick: one 8" green dish garden with two 6" succulent dishes, $111 a table. Real pieces from our grower.</figcaption></figure>
+  <table class="glance"><thead><tr><th>Four table ideas</th><th>Per table</th><th>30 tables</th><th>40 tables</th></tr></thead><tbody>{glance}</tbody></table>
+  <p class="fine">{esc(TABLE_NOTE)} Prices include delivery, placement and packing removal; sales tax not included. 50% deposit books production.</p>
+  <p class="fine" style="margin-top:2pt"><b style="color:var(--forest)">How to use this menu:</b> every piece, priced each, is on page 2 · table ideas on page 3 · build your own on page 4 · terms and next step on page 5.</p>
   {foot(1)}
 </section>
 
-<!-- 2 · the three options -->
 <section class="page white">
-  {head("What arrives on the table")}
-  <p class="eyebrow">The three options</p>
-  <h2>Side by side, to scale.</h2>
-  <p style="max-width:36em;color:var(--char)">{TABLE_NOTE}</p>
-  <div class="cols">{cols}</div>
-  <p class="note">{CAPTIONS['diagram']} Totals for other counts are the per-table price times your number of tables; all clear the $1,000 order minimum.</p>
+  {head("The menu")}
+  <div class="intro"><div><p class="kicker">The menu</p><h2>Every piece, priced individually</h2></div>
+    <p>Mix and match anything here. Prices are per piece and include delivery and placement. {esc(MTO_NOTE)}</p></div>
+  <div class="cards">{''.join(cards)}</div>
+  <p class="note">{esc(PHOTO_NOTE)}</p>
   {foot(2)}
 </section>
 
-<!-- 3 · option A -->
 <section class="page ivory">
-  {head("Option A · What we’d do")}
-  <div class="a-grid">
-    <div>
-      <p class="eyebrow"><b>Option A</b> · What we’d do · Recommended</p>
-      <h2>{A['name']}</h2>
-      <p class="why">{WHY_A}</p>
-      {tier_items_html(A)}
-      <table class="price"><thead><tr><th scope="col">Tables</th><th scope="col" class="num">Total</th><th scope="col" class="num">50% deposit</th><th scope="col" class="num">On delivery</th></tr></thead>
-      <tbody>{dep_rows}</tbody></table>
-      <p class="note">{AVAILABILITY_A}</p>
-    </div>
-    <div class="stack">
-      <div style="width:2.2in">{table_svg('a','Option A overhead layout')}</div>
-      <div class="pair">{pfig('succulent-bowl-white-a', w='1.72in')}{pfig('succulent-mini', 'native', w='2.12in')}</div>
-    </div>
-  </div>
+  {head("Table ideas")}
+  <p class="kicker">Table ideas</p><h2>Four ways to set a table, by budget</h2>
+  <div class="looks">{looks}</div>
   {foot(3)}
 </section>
 
-<!-- 4 · options B and C -->
 <section class="page white">
-  {head("Options B and C")}
-  <p class="eyebrow">The other two</p>
-  <h2>Best value, and minimum cost.</h2>
-  {half(B, pfig('tropical-foliage'), '<p>' + WHY_B + '</p>')}
-  {half(C_, pfig('terracotta-format'), '<p>Your original sketch: three individual plants per table, each in its own clay pot.</p><p class="caveat">' + C_CAVEAT + '</p>')}
+  {head("Build your own")}
+  <div class="intro"><div><p class="kicker">Build your own</p><h2>Mix your own table</h2></div>
+    <p>Choose how many of each piece go on one table. Two to four pieces usually look best on a banquet round. The columns show each piece times 30 and 40 tables, so you can add up a mix.</p></div>
+  <table class="ws"><thead><tr><th>Piece</th><th>Each</th><th>× 30 tables</th><th>× 40 tables</th><th>How many per table</th></tr></thead><tbody>{ws}</tbody></table>
+  <div class="math"><b>To total a mix:</b> add up the price of the pieces on one table, then multiply by your number of tables. Example: one 8" green dish ($37) + two 4" terracotta plants ($36) = $73 a table, or $2,190 for 30 tables.</div>
+  <p class="kicker" style="margin-top:14pt;margin-bottom:0">A few other mixes that work</p>
+  <div class="ex">{ex}</div>
+  <p class="fine" style="margin-top:10pt">$1,000 order minimum. A single $29 piece per table needs at least 35 tables to clear it.</p>
   {foot(4)}
 </section>
 
-<!-- 5 · included + how it works -->
 <section class="page ivory">
-  {head("What’s included · how it works")}
-  <p class="eyebrow">What’s included</p>
-  <h2>Delivered, placed, and cleared away.</h2>
-  <div class="two">
-    <ul class="checks">{included}</ul>
-    <dl class="terms">{terms}</dl>
+  {head("The details")}
+  <p class="kicker">The details</p><h2>Delivered, placed, and cleared away</h2>
+  <div class="three">
+    <div><h3>Included in every price</h3><ul class="ticks">{included}</ul></div>
+    <div><h3>Terms</h3><dl class="terms">{terms}</dl></div>
+    <div><h3>How it works</h3><ol class="steps">{steps}</ol></div>
   </div>
-  <p class="eyebrow" style="margin-top:26pt">From yes to the opening session</p>
-  <ol class="steps">{steps}</ol>
-  <p class="note" style="margin-top:26pt;max-width:34em">{NEXT_NEEDS}</p>
+  <div class="close">
+    <div class="season"><h3>A note on native Georgia plants</h3><p>{esc(GEORGIA)}</p><p class="muted" style="margin:0">{esc(CARE)}</p></div>
+    <div class="next"><h3>Next step</h3><p>{esc(NEXT)}</p><p>{esc(NEXT_NEEDS)}</p>
+      <div class="c">{BRAND['name']}<br>{BRAND['phone']}<br>{BRAND['email']}<br>{BRAND['site']}</div></div>
+  </div>
+  <p class="fine" style="margin-top:auto;margin-bottom:6pt">{esc(PHOTO_NOTE)} {VERSION}.</p>
   {foot(5)}
 </section>
-
-<!-- 6 · season, care, next step -->
-<section class="page white">
-  {head("A note on the season · next step")}
-  <div class="close">
-    <div class="ga">
-      <p class="eyebrow">A note on the season</p>
-      <h2 style="font-size:27pt">{GEORGIA_TITLE}</h2>
-      <p>{GEORGIA_BODY}</p>
-      <div class="care"><p class="sc">After the event</p><p>{CARE_LINE}</p></div>
-    </div>
-    <aside class="next">
-      <p class="eyebrow">Next step</p>
-      <h3>Choose an option and a table count.</h3>
-      <p>{NEXT_STEP}</p>
-      <div class="contact">{BRAND['name']}<br>{BRAND['phone']}<br>{BRAND['email']}<br>{BRAND['site']}</div>
-    </aside>
-  </div>
-  <p class="sig">Thank you for considering us for the conference.</p>
-  <p class="fine" style="margin-top:auto;margin-bottom:8pt">Prices per table include delivery, placement and packing removal; sales tax not included. {VERSION}.</p>
-  {foot(6)}
-</section>
 </body></html>"""
-    (V2 / "print/print.html").write_text(html)
-    print("wrote", V2 / "print/print.html")
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "print.html").write_text(html)
+    print("wrote", OUT / "print.html")
 
 
 if __name__ == "__main__":
-    build_print()
+    build()

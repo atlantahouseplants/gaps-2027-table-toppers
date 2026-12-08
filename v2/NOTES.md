@@ -1,36 +1,49 @@
-# v2 — notes for Geoff
+# v2: centerpiece menu — notes for Geoff
 
-**Deliverables.** `web/index.html` (self-contained folder) · `print/gaps-2027-table-centerpieces-v2.pdf` (6 pp, Letter) · `hero/` (SVG + 2400×1600 + 1200×630). Rebuild with `python3 v2/src/build.py && python3 v2/src/render.py`. `python3 v2/src/verify.py` runs 110 checks, including prices at 25, 30, 35 and 40 tables, banned words, and whether any cost data leaks into the pages. All pass. Copy and numbers live in one file, `src/content.py`, which refuses to build if a total drifts from the README.
+The first v2 was a document. Your Dec 8 feedback was that it should be a **menu**, and this rebuild is that menu: what we offer, what each piece costs, a few table ideas by budget, and a build-your-own option.
 
-## Decide before this goes to Amy
+**Deliverables**
+- **Web:** `web/index.html`. It's self-contained, with no external requests, and has a live build-your-own tool.
+- **PDF:** `print/gaps-2027-centerpiece-menu.pdf`. 5 Letter pages with vector text. Page 1 works on its own.
+- **Email or social image:** `web/img/cover-anchored.jpg`.
 
-1. **Two "usable" photos are the quarantined GT install.** `images/usable/dish-white.jpg` and `hero-table.jpg` are crops of `internal-portfolio/…installed.jpg`: same bowl, same anthurium, same room. `dish-white` shows the GT banner and a face. I left both out. **Suggest moving them to `internal-portfolio/` too.** I did not touch `images/usable/`, because the brief says it's the record.
-2. **`hero-bowls.jpg` has a teal bowl** (off-palette). I used crops of the white bowls only.
-3. **Hero is a vector illustration, not a photoreal render.** The Vercel AI Gateway call returned 401 (nothing billed). I drew it to the IMAGE-BRIEF #1 composition and labelled it "Illustrative render." If you want photoreal, run the IMAGE-BRIEF #1 prompt once the gateway is working and swap `web/img/hero-illustrative.svg`. The captions already say illustrative.
-4. **Hosting.** v1 lives on `awp-proposals.vercel.app`. That URL carries the sister brand, which breaks the one-brand rule. Host v2 under an Atlanta Houseplants domain, or a neutral one.
-5. **Open decisions left open, not hard-coded:** which tiers ship, delivery as its own line, nonprofit concession, printed card. All three tiers are shown and delivery is inside the price, as in v1. No concession or card is mentioned anywhere.
-6. **Succulent volume.** The repo contradicts itself. `07-project-notes` says Chris confirmed he can build as many as needed. The supplier README says the succulent gardens are `By Request` and need a call. The copy takes the safe side: tropical dishes are "standing stock with our grower"; succulent dishes are "built to order… we confirm the full count when you book." No lead time or stock claim beyond that.
+**Rebuild and check:** run `python3 v2/src/build_web.py && python3 v2/src/build_print.py && python3 v2/src/render_pdf.py`, then `python3 v2/src/verify.py`. The verify script runs 118 checks and all of them pass. Every price comes from `src/menu.py`, which refuses to build if a README number drifts.
 
-## What changed from v1
+## Her request, and the table count
+- **Form, Nov 25:** "mini succulents and native Georgia plants in terracotta pots … approximated 120 (4 per table)." That works out to **30 tables**.
+- **Call, Dec 3:** "three individual 4" plants per table, or small centerpieces, nothing bigger."
+- **What the menu does:** 30 tables is the lead figure everywhere, with 40 alongside it. The builder also accepts any other number.
 
-- Editorial layout on the brief's palette: Instrument Serif and Instrument Sans, self-hosted, tabular figures for every price.
-- Diagrams are now **drawn to scale on a 60" round**. Vessels are at their true diameter, a dashed halo shows foliage spread, and the eight place settings are marked. At true scale, C visibly reads light, which makes the caveat visual instead of only verbal.
-- Photos are tight-cropped insets with honest captions.
-- Web page: sticky price bar, a 25/30/35/40 switcher that updates every total (cards and bar), and a one-time count-up that is off under reduced-motion. No external requests, `noindex`.
-- PDF: alternates ivory and white pages, vector text, only Instrument fonts embedded. Page 1 carries every tier at 30 and 40 tables plus terms and contact, so it works when forwarded alone.
-- Option A page adds the 50% deposit and balance figures (the stated 50% applied to each total).
+## Structure
+1. **The menu.** Eight cards, each with a real photo, the size, what's in it, the price each, and the cost of one per table across 30 tables.
+2. **Four table ideas, cheapest first:**
+   - One centerpiece: **$37** a table
+   - Terracotta trio: **$54**, tagged *closest to your request*
+   - Little trio: **$87**
+   - Anchored trio: **$111**, tagged *our pick*
 
-## Assumptions (smallest defensible choice)
+   Each shows the per-table price and totals for 30 and 40 tables.
+3. **Build your own.** The web version has + and − buttons for each piece, a 30/40/other table count, a live total and 50% deposit, and a warning below the $1,000 minimum. The PDF version is a worksheet with each piece at ×30 and ×40 and blank boxes to fill in.
+4. **Details.** What's included, terms, the 4 steps, the honest native-plants note, after-care, and the next step.
 
-- **60" round** for the diagrams. Captioned "table size to be confirmed." Hotel table size is unknown.
-- **No heights quoted.** The repo gives no height for the 8" tropical dish. Copy says only "nothing is tall."
-- **After-care line** is generic: light, and water when dry. No care card is promised.
-- **AHP mark recolored** to forest and ivory, same shape, to fit the palette.
-- **Inch marks** use `"`. The ″ glyph isn't in Instrument's latin subset, and it was falling back to other fonts in the PDF.
-- **US spelling throughout.** Captions are 8.5pt print and 13.5px web. Body text is 11pt and 17px.
-- **Print photos sized for 300 ppi.** The source files are small (522–1080 px), so they print as small insets. Measured: 302–338 ppi. The hero is vector.
+## Decide before sending
+1. **Bromeliad bowl, $61. This price is proposed, not from the repo.** It's 2× the $30.50 Southland cost, which matches your usual markup. Southland lists it as `By Request`.
+2. **Basket prices: $29 / $40 / $51.** These come from `03-pricing-and-options.md`. The vault note in `07` says $29/$37/$62. Pick one.
+3. **Bromeliads and baskets are on the menu but not in any table idea.** Your repo notes rejected them earlier: the arched handle blocks sightlines, and the bromeliad pot is loud. Tell me if you want one in a table idea.
+4. **Native option worth asking Chris about.** Southland's current list has *Gaultheria (wintergreen), 4", $7.75, Available*. Gaultheria procumbens is a real Georgia native: evergreen, with red berries in winter. In terracotta it would answer her "native Georgia plants" ask honestly. It's not in the client copy until you confirm he can supply it in late February.
+5. **Still open from before:** a nonprofit concession, a printed card, and whether delivery is its own line. None of these appear anywhere; all prices include delivery.
+6. **Two photos to re-file.** `images/usable/dish-white.jpg` and `hero-table.jpg` are crops of the quarantined GT install. Neither is used here.
 
-## Not done
+## How the photos were made, and their limits
+- **Menu tiles** are the real product photos with the subject kept sharp and the greenhouse background blurred and washed toward ivory. Masks came from rembg (isnet) plus OpenCV GrabCut. Nothing was painted in or replaced. Every page carries a note saying the background is softened.
+- **Table-idea pictures** are the real pieces cut out and placed side by side, at true relative size within each idea:
+  - In the anchored trio, the two succulent bowls tuck behind the 8" dish. Their inner edges were cropped in the source photo where the teal bowl sat.
+  - The **little trio uses the 6" green dish photo three times as tiles**. That plant runs off the edge of its source photo, so it can't be cleanly cut out. A proper studio shot of a 6" green dish would fix this.
+- **Resolution:** the sources are 500–1,100 px. Small photos print at roughly 300 ppi; the cover image prints at about 220 ppi.
+- **Best next upgrade:** shoot the 6" green dish, the 10" green dish and three terracotta pots against a plain wall, about 10 minutes at Southland. Drop the files into `assets/` and rebuild.
+- **Image generation:** it returned 401 earlier, so nothing in this build is AI-generated.
 
-- No photoreal renders for IMAGE-BRIEF #2–#8. The scale diagrams cover #2 (tiers side by side).
-- No deploy. Only the PR is opened; nothing goes to the client.
+## Files
+- `src/`: menu data, the web and print builders, the PDF renderer, the photo tools (`tiles.py`, `lineup.py`, `cleanup.py`, `grabcut.py`, `compose.py` for the shared color grade), and `verify.py`.
+- `assets/tiles/` and `assets/cutouts/`: the processed photos the pages use, committed as outputs.
+- `previews/`: phone and desktop screenshots and the five PDF pages.
