@@ -50,6 +50,18 @@ grower's container palette** (bright blue, mustard, patterned glazes) — the ar
 neutral planters, not an illustration. One image in the batch was a byte-identical duplicate of
 batch-02's bowl and was not filed twice. Notes: `batch-03/README.md` · `contact-sheet-batch-03.jpg`.
 
+## Batch 04 — final nursery batch (4 unique)
+
+`images/batch-04/` — brown ribbed pot, wicker croton basket (tag visible), speckled pot with
+variegated philodendron (tags visible), and a **bromeliad trio in a patterned metal planter**.
+Verdict: 3–5/10, reference only. **The bromeliads are explicitly rejected** — bright bracts in a
+patterned metal pot read gift-shop novelty at a banquet table, not premium. Notes:
+`batch-04/README.md` · `contact-sheet-batch-04.jpg`.
+
+**Total filed across all batches: 20 unique photographs.** Every one is a greenhouse-aisle shot;
+none is a styled event image. Tag rule: any frame with a readable plant tag is disqualified until
+retouched, not merely cropped.
+
 ## What this means for design
 
 There is **no** photograph of: a banquet round set with three centerpieces at correct scale; the
