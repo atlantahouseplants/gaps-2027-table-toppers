@@ -58,8 +58,9 @@ Verdict: 3–5/10, reference only. **The bromeliads are explicitly rejected** �
 patterned metal pot read gift-shop novelty at a banquet table, not premium. Notes:
 `batch-04/README.md` · `contact-sheet-batch-04.jpg`.
 
-**Total filed across all batches: 23 unique photographs** (batch 01: 4 · 02: 3 · 03: 4 · 04: 4 ·
-05: 4 · 06: 4 — one duplicate in batch 03 excluded). Every one is a greenhouse-aisle shot;
+**Total filed across all batches: 26 unique photographs** (batch 01: 4 · 02: 3 · 03: 4 · 04: 4 ·
+05: 4 · 06: 4 · 07: 3 — one duplicate in batch 03 excluded), plus **1 quarantined internal install
+shot** (see below). Every batch photo is a greenhouse-aisle shot;
 none is a styled event image. Tag rule: any frame with a readable plant tag is disqualified until
 retouched, not merely cropped.
 
@@ -77,6 +78,24 @@ any succulent imagery spine-free. Notes: `batch-05/README.md` · `contact-sheet-
 ceramic is the only defensible use of colour), and the **cactus planter is disqualified** — spines are
 a real injury risk on a crowded banquet round. Notes: `batch-06/README.md` ·
 `contact-sheet-batch-06.jpg`.
+
+## Batch 07 — kalanchoe baskets + blue-and-white bowl (+1 quarantined)
+
+`images/batch-07/` — three photos, 3–5/10. Confirms the **arched-handle basket is a hard no**: a
+handle in the middle of a round is exactly the sightline problem the client raised. The blue-and-white
+bowl has the best plant mix in the nursery set but fails on height and patterned vessel.
+Notes: `batch-07/README.md` · `contact-sheet-batch-07.jpg`.
+
+### ⚠️ Quarantined: `images/internal-portfolio/`
+
+One photo from this batch is a **real installed centerpiece on a real conference table** — genuinely
+the best evidence in the repo, and the only shot at actual table height. It is quarantined because a
+**"GT Commercialization" banner with logo and inset photos** is in the background: another client's
+identity.
+
+**It must not appear in the GAPS proposal in any form** — not hero, inset, or thumbnail. It is
+internal proof and art direction for generated imagery (height, vessel, plant language, scale).
+Read `internal-portfolio/README.md` before using it anywhere.
 
 
 ## What this means for design
