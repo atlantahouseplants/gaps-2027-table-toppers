@@ -151,3 +151,26 @@ BUILD_EXAMPLES = [
     ('8" garden bowl + two 4" succulents', [("garden8", 1), ("succ4", 2)]),
     ('Three 6" garden bowls', [("garden6", 3)]),
 ]
+
+# Gallery: (photo, caption, in_print)
+GALLERY_TITLE = "From our grower’s greenhouse"
+GALLERY_INTRO = ("A look at real pieces like the ones on your menu, photographed on the benches at our Atlanta grower. "
+                 "Pots and plant mixes rotate with what’s growing best. If you’d like a particular color, or neutral pots only, just tell us.")
+GALLERY = [
+    ("g-garden-large", "Garden bowl, full tropical mix", True),
+    ("g-succulent-white", "Succulent dish", True),
+    ("g-bromeliad-pot", "Bromeliad bowl", True),
+    ("g-basket-kalanchoe", "Garden basket with kalanchoe", True),
+    ("g-garden-glazed", "Garden bowl, glazed pot", True),
+    ("g-succulent-8", "8\" succulent dish", True),
+    ("g-garden-blue-white", "Garden bowl, blue-and-white pot", True),
+    ("g-basket-calathea", "Garden basket", True),
+    ("g-garden-marble", "6\" garden bowl", True),
+    ("g-garden-ribbed", "Garden bowl, ribbed pot", True),
+    ("g-succulent-close", "Succulent dish, up close", True),
+    ("g-basket-syngonium", "Garden basket, pink syngonium", True),
+    ("g-bromeliad-close", "Bromeliad bowl, up close", False),
+    ("g-garden-mustard", "Garden bowl, mustard pot", False),
+    ("g-garden-blue", "Garden bowls, textured pots", False),
+    ("g-garden-cordyline", "Garden bowl with cordyline", False),
+]

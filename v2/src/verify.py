@@ -32,7 +32,7 @@ for name, txt in [("web", web), ("pdf", pdf)]:
         check(s_.lower() in low, f"{name}: mentions {s_}")
 
 info = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True).stdout
-check("Pages:           6" in info, "pdf: 6 pages (6 max)")
+check("Pages:           7" in info, "pdf: 7 pages (gallery added on page 7)")
 fonts = subprocess.run(["pdffonts", str(PDF)], capture_output=True, text=True).stdout
 check("Type 3" not in fonts and "Instrument" in fonts and "Liberation" not in fonts, "pdf: vector text, Instrument fonts only")
 check(not re.search(r'(src|href)="https?://(?!atlantahouseplants)', src), "web: no external assets")
@@ -52,6 +52,9 @@ async def ui():
             await pg.goto("http://127.0.0.1:8771/index.html", wait_until="networkidle")
             sw = await pg.evaluate("document.documentElement.scrollWidth")
             check(sw <= vp["width"], f"no horizontal overflow at {vp['width']}px ({sw})")
+            await pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            await pg.wait_for_timeout(1500)
+            await pg.evaluate("window.scrollTo(0, 0)")
             bad = await pg.evaluate("[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)")
             check(not bad, f"all images load at {vp['width']}px")
             check(not errs, f"no console/network errors at {vp['width']}px {errs}")

@@ -217,6 +217,11 @@ figcaption,.cap{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:
 .next .contact{margin-top:14px;padding-top:12px;border-top:1px solid rgba(246,242,233,.25);font-size:16px;line-height:1.9}
 .next a{color:var(--ivory)}
 footer{padding:28px 0 44px;font-size:14px;color:var(--muted)}
+.gallery{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.gallery figcaption{margin-top:7px;font-size:14px}
 @media(max-width:600px){.sizes li{grid-template-columns:60px 1fr auto;gap:10px}.sizes img{width:60px;height:60px}.np{font-size:23px}.totals dd{font-size:21px}}
 """
 
@@ -274,6 +279,7 @@ def build():
     included = "".join(f"<li>{esc(x)}</li>" for x in INCLUDED)
     terms = "".join(f"<div><dt>{esc(a)}.</dt> <dd>{esc(b)}</dd></div>" for a, b in TERMS)
     steps = "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in STEPS)
+    gallery = "".join(f'<figure><img src="img/{f}.jpg" alt="{esc(c)}" loading="lazy" width="720" height="900"><figcaption>{esc(c)}</figcaption></figure>' for f, c, _ in GALLERY)
     chips = "".join(f'<button type="button" class="chip" data-chip="{l["id"]}">{esc(l["name"])}</button>' for l in LOOKS)
 
     html = f"""<!doctype html>
@@ -363,6 +369,11 @@ def build():
       <div class="contact">{BRAND['name']}<br>{BRAND['phone']}<br><a href="mailto:{BRAND['email']}">{BRAND['email']}</a><br><a href="https://{BRAND['site']}">{BRAND['site']}</a></div></div>
   </div>
 </div></section>
+<section class="white" id="gallery"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Gallery</p><h2>{esc(GALLERY_TITLE)}</h2></div><p>{esc(GALLERY_INTRO)}</p></div>
+  <div class="gallery">{gallery}</div>
+</div></section>
+
 <footer><div class="wrap">{BRAND['name']} · Prepared for {esc(CLIENT['org'])} · Prices include our 10% nonprofit discount and delivery; sales tax not included · {VERSION}</div></footer>
 <script>{js}</script>
 </body>

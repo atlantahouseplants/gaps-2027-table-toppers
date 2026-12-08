@@ -18,7 +18,33 @@ CROPS = {
     "succulent-4": ("reference/sku-potted-4in-terracotta.jpg", (140, 0, 965, 825)),
     "succulent-2": ("reference/sku-succulent-2in-wrapped.jpg", (0, 120, 750, 870)),
 }
+# Gallery: best of the greenhouse photos, 4:5 portrait crops. Tag-free frames only; no cactus.
+B = (0, 40, 960, 1240)   # standard crop for the 960x1280 greenhouse frames
+GALLERY = {
+    "g-garden-marble":    ("reference/sku-dish-garden-6.jpg", (0, 31, 750, 968)),
+    "g-garden-large":     ("batch-01/bowl-large-ceramic-tropical-mix.jpg", B),
+    "g-garden-glazed":    ("batch-02/bowl-brown-glazed-mixed-02.jpg", B),
+    "g-garden-ribbed":    ("batch-04/pot-brown-tropical-mix-04.jpg", B),
+    "g-garden-blue":      ("batch-03/pot-blue-textured-syngonium.jpg", B),
+    "g-garden-mustard":   ("batch-03/pot-mustard-yellow-display.jpg", B),
+    "g-garden-cordyline": ("batch-05/pot-speckled-cordyline-mix-05.jpg", B),
+    "g-garden-blue-white": ("batch-07/bowl-blue-white-brick-07.jpg", B),
+    "g-succulent-white":  ("usable/hero-bowls.jpg", (40, 300, 640, 1050)),
+    "g-succulent-close":  ("reference/sku-succulent-dish-6.jpg", (88, 0, 888, 1000)),
+    "g-succulent-8":      ("reference/sku-succulent-garden-8.jpg", (200, 0, 912, 890)),
+    "g-bromeliad-pot":    ("batch-04/bromeliads-metal-pot-04.jpg", B),
+    "g-bromeliad-close":  ("batch-05/bromeliads-metal-pot-05.jpg", B),
+    "g-basket-syngonium": ("batch-06/basket-woven-pink-syngonium-06.jpg", B),
+    "g-basket-kalanchoe": ("batch-07/basket-wicker-pink-kalanchoe-07.jpg", B),
+    "g-basket-calathea":  ("batch-07/basket-wicker-kalanchoe-calathea-07.jpg", B),
+}
+
 if __name__ == "__main__":
+    for k, (src, box) in GALLERY.items():
+        im = Image.open(I + src).convert("RGB").crop(box)
+        im = im.resize((720, 900), Image.LANCZOS)
+        im.save(OUT + k + ".jpg", quality=85, optimize=True, progressive=True)
+    print("gallery", len(GALLERY))
     for k, (src, box) in CROPS.items():
         im = Image.open(I + src).convert("RGB").crop(box)
         w = 1100 if im.width > im.height else 900

@@ -1,4 +1,4 @@
-"""Print edition: six US-Letter pages from the same menu data. Writes v2/print/print.html."""
+"""Print edition: seven US-Letter pages from the same menu data. Writes v2/print/print.html."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from menu import *  # noqa
@@ -93,6 +93,10 @@ dl{margin:0}
 .ex{margin-top:6pt;display:grid;grid-template-columns:1fr 1fr;gap:4pt 22pt}
 .ex div{display:flex;justify-content:space-between;gap:10pt;padding:5pt 0;border-bottom:.6pt solid var(--rule);font-size:9.5pt}
 .ex div span:last-child{white-space:nowrap;color:var(--forest);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:9pt 10pt;margin-top:6pt}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4pt}
+.gal figcaption{font-size:8pt;color:var(--muted);margin-top:3pt;line-height:1.3}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18pt;margin-top:6pt}
 .three h3{font-size:16pt;margin-bottom:5pt}
 .ticks,.steps{list-style:none;padding:0;margin:0}
@@ -120,7 +124,7 @@ def head(right):
     return f'<header class="top"><div class="brand">{MARK}<span>{BRAND["name"]}</span></div><div class="for">{right}</div></header>'
 
 
-def foot(n, total=6):
+def foot(n, total=7):
     return f'<footer class="foot"><span>{BRAND["phone"]} · {BRAND["email"]} · {BRAND["site"]}</span><span class="num">{n} / {total}</span></footer>'
 
 
@@ -154,6 +158,7 @@ def build():
                  f'<td class="r num">{unit(p["regular"])}</td><td class="p num">{unit(p["price"])}</td>'
                  f'<td class="num">{money(p["price"]*30)}</td><td class="num">{money(p["price"]*40)}</td><td><span class="box"></span></td></tr>' for p in PIECES)
     ex = "".join(f'<div><span>{esc(n)}</span><span class="num">{unit(per_table(it))} · {money(per_table(it)*30)} for 30</span></div>' for n, it in BUILD_EXAMPLES)
+    gal = "".join(f'<figure><img src="{IMG}{f}.jpg" alt="{esc(c)}"><figcaption>{esc(c)}</figcaption></figure>' for f, c, inp in GALLERY if inp)
     included = "".join(f"<li>{esc(x)}</li>" for x in INCLUDED)
     terms = "".join(f"<div><dt>{esc(a)}.</dt> <dd>{esc(b)}</dd></div>" for a, b in TERMS)
     steps = "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in STEPS)
@@ -222,6 +227,13 @@ def build():
   </div>
   <p class="fine" style="margin-top:auto;margin-bottom:6pt">{esc(PHOTO_NOTE)} {VERSION}.</p>
   {foot(6)}
+</section>
+
+<section class="page ivory">
+  {head("Gallery")}
+  <div class="intro"><div><p class="kicker">Gallery</p><h2>{esc(GALLERY_TITLE)}</h2></div><p>{esc(GALLERY_INTRO)}</p></div>
+  <div class="gal">{gal}</div>
+  {foot(7)}
 </section>
 </body></html>"""
     OUT.mkdir(parents=True, exist_ok=True)

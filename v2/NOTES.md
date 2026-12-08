@@ -2,7 +2,7 @@
 
 **Deliverables**
 - **Web:** `web/index.html`. It's self-contained, with no external requests, and includes a live build-your-own tool.
-- **PDF:** `print/gaps-2027-centerpiece-menu.pdf`. 6 Letter pages with vector text. Page 1 works on its own.
+- **PDF:** `print/gaps-2027-centerpiece-menu.pdf`. 7 Letter pages with vector text (gallery on page 7). Page 1 works on its own.
 - **Internal pricing:** `PRICING.md`, with costs, margins and the rule behind the prices. **Never send it.**
 
 **Rebuild and check:** `python3 v2/src/photos.py && python3 v2/src/build_web.py && python3 v2/src/build_print.py && python3 v2/src/render_pdf.py`, then `python3 v2/src/verify.py`. All 137 checks pass.
@@ -28,3 +28,8 @@
 - Product photos come from `images/reference/` and the batches, chosen to avoid readable plant tags. The basket photos show the real arched handles.
 - The 6" succulent family photo shows three real dishes, one of them in a teal bowl. Pot colors vary, and the copy says so.
 - **Sharpest next upgrade:** shoot the 2" and 4" succulents on a plain bench. The current 2" photo is a grower tray.
+
+## Gallery (added Dec 8, 6 pm)
+- **"From our grower's greenhouse"** is the last section. The web page shows 16 photos and the PDF shows the best 12 on page 7. They're real bench photos with no readable plant tags and no cactus.
+- **The gallery includes the colored pots** (blue, mustard, blue-and-white). The copy says pots rotate with the grower's stock and offers neutral-only on request.
+- **The PDF is now 7 pages.** The old 6-page cap in `HANDOFF.md` predates this request.
