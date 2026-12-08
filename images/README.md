@@ -58,8 +58,8 @@ Verdict: 3–5/10, reference only. **The bromeliads are explicitly rejected** �
 patterned metal pot read gift-shop novelty at a banquet table, not premium. Notes:
 `batch-04/README.md` · `contact-sheet-batch-04.jpg`.
 
-**Total filed across all batches: 19 unique photographs** (batch 01: 4 · 02: 3 · 03: 4 · 04: 4 ·
-05: 4 — one duplicate in batch 03 excluded). Every one is a greenhouse-aisle shot;
+**Total filed across all batches: 23 unique photographs** (batch 01: 4 · 02: 3 · 03: 4 · 04: 4 ·
+05: 4 · 06: 4 — one duplicate in batch 03 excluded). Every one is a greenhouse-aisle shot;
 none is a styled event image. Tag rule: any frame with a readable plant tag is disqualified until
 retouched, not merely cropped.
 
@@ -69,6 +69,14 @@ retouched, not merely cropped.
 pot is visibly larger than 6"**, so it must never be used as a size reference for the 6" dish SKU
 (use `images/usable/mini-succulent.jpg`); and **cactus spines are wrong for a banquet table** — keep
 any succulent imagery spine-free. Notes: `batch-05/README.md` · `contact-sheet-batch-05.jpg`.
+
+## Batch 06 — pink syngonium baskets + cactus planter
+
+`images/batch-06/` — 2–4/10, reference only, **two frames carry visible white tags**. Two findings:
+**pink Syngonium in a rustic basket reads novelty, not premium** (a restrained accent in a neutral
+ceramic is the only defensible use of colour), and the **cactus planter is disqualified** — spines are
+a real injury risk on a crowded banquet round. Notes: `batch-06/README.md` ·
+`contact-sheet-batch-06.jpg`.
 
 
 ## What this means for design
