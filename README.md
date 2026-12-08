@@ -50,12 +50,14 @@ includes hand delivery and placement on every table at the Hyatt.
 
 ## Numbers that must not drift
 
-- **30 tables** baseline · **40 tables** alternate · 3 pieces per table.
-- **A — Anchored Trio:** 1× 8" ceramic tropical dish + 2× 6" mini succulent ceramic dishes = **$111/table** → **$3,330** (30) / **$4,440** (40).
-- **B — Matching 6" Trio:** 3× 6" ceramic green dish gardens = **$87/table** → **$2,610** (30) / **$3,480** (40).
-- **C — Terracotta Trio:** 3× 4" terracotta pots = **$54/table** → **$1,620** (30) / **$2,160** (40).
-- Delivery + placement at the Hyatt is **included** in every total. Sales tax not included.
-- $1,000 order minimum — cleared by all three.
+**Updated Dec 8, 2026 (evening):** prices were reset, with a 10% nonprofit discount built in.
+The client menu lives in `v2/` (prices in `v2/src/menu.py`). Costs and margins are in `v2/PRICING.md` (internal).
+The $111 / $87 / $54 per-table figures in `brief/03` are the **superseded** Dec 5 numbers.
+
+- **30 tables** baseline · **40 tables** alternate (her note: ~120 pieces at 4 per table).
+- Nonprofit price per table: **one 8" garden bowl $40.50** ($1,215 / $1,620) · **bromeliad bowl $63** ($1,890 / $2,520) ·
+  **garden bowl + 8 favors $112.50** ($3,375 / $4,500) · **garden bowl + two 6" succulent dishes $121.50** ($3,645 / $4,860).
+- **Delivery** to the Hyatt is included. Placement is on request only. Sales tax is not included. $1,000 minimum.
 
 ## Rules
 

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Table centerpieces — Global Alzheimer’s Platform Foundation</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: a grower's price menu handed across the desk — calm, specific, photo-led.
+   IDEA: four table looks shown on a real banquet table, then the full menu of pieces with prices.
+   PICTURE: illustrative table renders for the looks; real greenhouse photos for every piece.
+   COLOUR+TYPE: ivory and white, forest ink, clay accent; Instrument Serif + Sans, tabular prices.
+   LAYOUT: hero render; 2x2 looks; why-ready-made band; family rows; builder; details. */
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Instrument Sans";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+
+:root{--forest:#1B3A2F;--ivory:#F6F2E9;--linen:#EEE7DA;--clay:#B07A55;--gold:#B08D57;--ink:#22201D;--muted:#6A665C;--rule:#E1D9CA;--white:#FFFFFF;
+--serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}
+.num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum"}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--forest);margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,82px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:clamp(25px,2.6vw,30px)}
+p{margin:0 0 .9em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(56px,8vw,100px) 0}
+.white{background:var(--white)}
+.kicker{font-size:15px;color:var(--clay);font-weight:600;margin-bottom:10px}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--forest);font-size:16px}
+.mark{width:32px;height:32px}
+.for{font-size:14px;color:var(--muted);text-align:right;line-height:1.4}
+/* hero */
+.hero{padding:clamp(20px,4vw,48px) 0 clamp(48px,6vw,80px)}
+.hero-t{display:grid;gap:18px;margin-bottom:28px}
+@media(min-width:900px){.hero-t{grid-template-columns:1.1fr 1fr;align-items:end;gap:56px}}
+.lede{font-size:clamp(18px,1.9vw,20px);line-height:1.55;margin:0}
+.hero figure{margin:0}
+.hero img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+figcaption,.cap{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:22px 0 0;padding:0;list-style:none;font-size:16px}
+.facts b{color:var(--forest);font-weight:600}
+/* section heads */
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,40px)}
+@media(min-width:900px){.sec-head{grid-template-columns:1fr 1fr;align-items:end;gap:48px}}
+.sec-head p{color:var(--muted);margin:0;max-width:32em}
+/* looks */
+.looks{display:grid;gap:24px}
+@media(min-width:900px){.looks{grid-template-columns:1fr 1fr}}
+.look{background:var(--white);border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.look.is-pick{border:2px solid var(--forest)}
+.look figure{margin:0}
+.look img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.look-b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.look-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+.contents{font-size:15px;color:var(--clay);font-weight:600;margin-bottom:8px}
+.look-b p{font-size:16px}
+.tag{font-size:13px;font-weight:600;border-radius:20px;padding:3px 10px;background:var(--linen);color:var(--forest);white-space:nowrap}
+.tag.pick{background:var(--forest);color:var(--ivory)}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin:auto 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+.totals dt{font-size:13.5px;color:var(--muted)}
+.totals dd{margin:2px 0 0;font-size:25px;font-weight:500;color:var(--forest)}
+.ghost{margin-top:16px;align-self:flex-start;background:none;border:1px solid var(--forest);color:var(--forest);font:600 15px var(--sans);border-radius:24px;padding:10px 18px;min-height:44px;cursor:pointer}
+.ghost:hover{background:var(--forest);color:var(--ivory)}
+.ghost:focus-visible,.step button:focus-visible,.seg button:focus-visible,.chip:focus-visible,.seg input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.note{font-size:14.5px;color:var(--muted);margin-top:22px;max-width:46em}
+/* why band */
+.why{background:var(--forest);color:var(--ivory);padding:clamp(40px,6vw,64px) 0}
+.why-g{display:grid;gap:18px}
+@media(min-width:900px){.why-g{grid-template-columns:1fr 1.4fr;gap:56px;align-items:center}}
+.why h2{color:var(--ivory)}
+.why p{color:#E6E0D2;font-size:18px;margin:0}
+.why-l{margin:16px 0;padding:0;list-style:none;counter-reset:w;display:grid;gap:12px}
+.why-l li{counter-increment:w;padding-left:40px;position:relative;color:#E6E0D2;font-size:17px;line-height:1.5}
+.why-l li::before{content:counter(w);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ivory);color:var(--forest);font-weight:600;font-size:14px;display:grid;place-items:center}
+.why-l b{color:var(--ivory);font-weight:600}
+.why .why-c{font-size:16px;color:#C9C2B2}
+/* menu families */
+.fam{display:grid;gap:22px;padding:28px 0;border-top:1px solid var(--rule)}
+.fam:first-of-type{border-top:0;padding-top:0}
+@media(min-width:880px){.fam{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}}
+.fam-lead{margin:0}
+.fam-lead img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.fam-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+.mto{font-size:12.5px;color:var(--clay);border:1px solid var(--clay);border-radius:20px;padding:1px 9px}
+.fam-b>p{font-size:16px;max-width:36em}
+.sizes{list-style:none;margin:14px 0 0;padding:0}
+.sizes li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.sizes img{width:76px;height:76px;border-radius:8px;object-fit:cover}
+.sz{display:flex;flex-direction:column;line-height:1.35}
+.sz b{color:var(--forest);font-weight:600;font-size:17px}
+.sz span{font-size:14.5px;color:var(--muted)}
+.pr{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.reg{font-size:13.5px;color:var(--muted)}
+.np{font-size:27px;font-weight:500;color:var(--forest)}
+.price-note{background:var(--linen);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--ink);margin-bottom:30px}
+/* builder */
+.builder{display:grid;gap:28px;align-items:start}
+@media(min-width:960px){.builder{grid-template-columns:1.35fr 1fr}}
+.b-list{list-style:none;margin:0;padding:0;background:var(--ivory);border-radius:12px}
+.b-row{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--rule)}
+.b-row:last-child{border-bottom:0}
+.b-row img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+.b-name{display:flex;flex-direction:column;line-height:1.3}
+.b-name span:first-child{font-weight:500;color:var(--forest)}
+.b-name .muted{font-size:14.5px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--forest);background:var(--white);color:var(--forest);font-size:22px;line-height:1;cursor:pointer}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:28px;text-align:center;font-weight:600;font-size:18px}
+.b-row.on{background:var(--white)}
+.sum{background:var(--forest);color:var(--ivory);border-radius:12px;padding:24px}
+@media(min-width:960px){.sum{position:sticky;top:20px}}
+.sum h3{color:var(--ivory);font-size:28px;margin-bottom:14px}
+.lbl{font-size:14px;color:#D9D3C4;display:block;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.seg button{min-height:44px;min-width:56px;border-radius:24px;border:1px solid rgba(246,242,233,.5);background:transparent;color:var(--ivory);font:600 16px var(--sans);cursor:pointer;padding:0 14px}
+.seg button[aria-pressed="true"]{background:var(--ivory);color:var(--forest);border-color:var(--ivory)}
+.seg input{width:84px;min-height:44px;border-radius:24px;border:1px solid rgba(246,242,233,.5);background:transparent;color:var(--ivory);font:600 16px var(--sans);text-align:center}
+.seg input::placeholder{color:#BDB6A6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:40px;border-radius:20px;border:1px solid rgba(246,242,233,.4);background:transparent;color:var(--ivory);font:500 14.5px var(--sans);padding:0 14px;cursor:pointer}
+.chip:hover{background:rgba(246,242,233,.12)}
+.lines{list-style:none;margin:0 0 14px;padding:0;font-size:15px;color:#E6E0D2;min-height:24px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.res{border-top:1px solid rgba(246,242,233,.25);padding-top:12px;display:grid;gap:6px;margin-bottom:12px}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.res .k{font-size:15px;color:#D9D3C4}
+.res .v{font-size:22px;font-weight:500}
+.res .total .v{font-size:38px;letter-spacing:-.01em}
+.warn{font-size:14.5px;color:#F2C9A8;min-height:1em;margin:4px 0 0}
+.sum .fine{font-size:13.5px;color:#C9C2B2;margin-top:12px}
+/* details */
+.det{display:grid;gap:36px}
+@media(min-width:900px){.det{grid-template-columns:repeat(3,1fr);gap:48px}}
+.det h3{font-size:26px;margin-bottom:12px}
+.ticks,.steps{list-style:none;padding:0;margin:0}
+.ticks li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--rule);font-size:16px}
+.ticks li::before{content:"";position:absolute;left:3px;top:16px;width:11px;height:6px;border-left:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:rotate(-45deg)}
+.terms{margin:0}.terms div{padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.terms dt{font-weight:600;color:var(--forest);display:inline}.terms dd{display:inline;margin:0}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;padding:9px 0 9px 36px;position:relative;border-bottom:1px solid var(--rule);font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;border:1px solid var(--forest);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--forest)}
+.steps b{color:var(--forest)}
+.deliv{margin-top:14px;font-size:15.5px;color:var(--ink)}
+.close{display:grid;gap:28px;margin-top:clamp(44px,6vw,68px)}
+@media(min-width:900px){.close{grid-template-columns:1.2fr 1fr;gap:44px}}
+.season{background:var(--linen);border-radius:12px;padding:24px 26px}
+.season h3{font-size:26px;margin-bottom:10px}
+.season p{font-size:16px}
+.next{background:var(--forest);color:var(--ivory);border-radius:12px;padding:26px}
+.next h3{color:var(--ivory);margin-bottom:10px}
+.next p{color:#E6E0D2}
+.next .contact{margin-top:14px;padding-top:12px;border-top:1px solid rgba(246,242,233,.25);font-size:16px;line-height:1.9}
+.next a{color:var(--ivory)}
+footer{padding:28px 0 44px;font-size:14px;color:var(--muted)}
+.gallery{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.gallery figcaption{margin-top:7px;font-size:14px}
+@media(max-width:600px){.sizes li{grid-template-columns:60px 1fr auto;gap:10px}.sizes img{width:60px;height:60px}.np{font-size:23px}.totals dd{font-size:21px}}
+
+</style>
+</head>
+<body>
+<div class="wrap"><header class="top"><div class="brand"><svg viewBox="0 0 48 48" class="mark" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#1B3A2F"/><path d="M24 38 V18" stroke="#F6F2E9" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M24 22 C16 21 12 15 13 9 C19 10 24 15 24 22 Z" fill="#F6F2E9"/><path d="M24 26 C32 25 36 19 35 13 C29 14 24 19 24 26 Z" fill="#F6F2E9" opacity=".8"/></svg><span>Atlanta Houseplants</span></div>
+<div class="for">Prepared for Amy Thompson<br>Global Alzheimer’s Platform Foundation</div></header></div>
+
+<section class="hero"><div class="wrap">
+  <div class="hero-t">
+    <div><p class="kicker">Your annual conference · March 1–3, 2027</p><h1>Living centerpieces for your tables</h1></div>
+    <p class="lede">Four ways to set your banquet tables with fresh plants from our growers in Florida and here in Atlanta, the full menu of pieces with prices, and an easy way to build your own mix. Every price includes our 10% nonprofit discount and delivery to the Grand Hyatt Buckhead.</p>
+  </div>
+  <figure><img src="img/render-trio.jpg" width="1800" height="1200" alt="Illustrative render: a banquet table with an 8-inch garden bowl between two 6-inch succulent dishes."><figcaption>Illustrative render — shows the look on a banquet table. Not a photo of your venue; your pieces are the ones in the menu.</figcaption></figure>
+  <ul class="facts"><li><b>March 1–3, 2027</b></li><li>Grand Hyatt Buckhead</li><li>Priced for 30 and 40 tables</li><li>10% nonprofit discount applied</li></ul>
+</div></section>
+
+<section class="white" id="ideas"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Table ideas</p><h2>Four ways to set your tables</h2></div>
+    <p>Your note said about 120 pieces at four per table — about 30 tables. Every price is shown for 30 tables, with 40 beside it in case the count is higher.</p></div>
+  <div class="looks"><article class="look is-pick">
+<figure><img src="img/render-trio-card.jpg" alt="Illustrative render: 1× 8&quot; garden bowl + 2× 6&quot; succulent dish on a banquet table"></figure>
+<div class="look-b"><div class="look-h"><h3>Garden bowl + two succulent dishes</h3><span class="tag pick">Our recommendation</span></div>
+<p class="contents">1× 8&quot; garden bowl + 2× 6&quot; succulent dish</p>
+<p>An 8&quot; garden bowl of tropical plants with a 6&quot; succulent dish on each side. Height in the middle, texture at the sides, and low enough to talk over. The setup we recommend.</p>
+<dl class="totals"><div><dt>Per table</dt><dd class="num">$121.50</dd></div>
+<div><dt>30 tables</dt><dd class="num">$3,645</dd></div><div><dt>40 tables</dt><dd class="num">$4,860</dd></div></dl>
+<button type="button" class="ghost" data-preset="trio">Start building from this</button></div></article><article class="look">
+<figure><img src="img/render-one-bowl-card.jpg" alt="Illustrative render: 1× 8&quot; garden bowl on a banquet table"></figure>
+<div class="look-b"><div class="look-h"><h3>One garden bowl</h3><span class="tag">Best value</span></div>
+<p class="contents">1× 8&quot; garden bowl</p>
+<p>A single 8&quot; garden bowl in the center of each table. Full and green, and the lowest cost per table.</p>
+<dl class="totals"><div><dt>Per table</dt><dd class="num">$40.50</dd></div>
+<div><dt>30 tables</dt><dd class="num">$1,215</dd></div><div><dt>40 tables</dt><dd class="num">$1,620</dd></div></dl>
+<button type="button" class="ghost" data-preset="one">Start building from this</button></div></article><article class="look">
+<figure><img src="img/render-bromeliad-card.jpg" alt="Illustrative render: 1× 10&quot; bromeliad bowl on a banquet table"></figure>
+<div class="look-b"><div class="look-h"><h3>Bromeliad bowl</h3><span class="tag">Most color</span></div>
+<p class="contents">1× 10&quot; bromeliad bowl</p>
+<p>One 10&quot; bowl of blooming bromeliads per table. A bright, cheerful centerpiece that lasts well past the event.</p>
+<dl class="totals"><div><dt>Per table</dt><dd class="num">$63.00</dd></div>
+<div><dt>30 tables</dt><dd class="num">$1,890</dd></div><div><dt>40 tables</dt><dd class="num">$2,520</dd></div></dl>
+<button type="button" class="ghost" data-preset="bromeliad">Start building from this</button></div></article><article class="look">
+<figure><img src="img/render-favors-card.jpg" alt="Illustrative render: 1× 8&quot; garden bowl + 8× 2&quot; succulent on a banquet table"></figure>
+<div class="look-b"><div class="look-h"><h3>Garden bowl + guest favors</h3></div>
+<p class="contents">1× 8&quot; garden bowl + 8× 2&quot; succulent</p>
+<p>An 8&quot; garden bowl in the center and a 2&quot; succulent at every place setting for guests to take home. Priced here for 8 guests per table; each favor is $9.00.</p>
+<dl class="totals"><div><dt>Per table</dt><dd class="num">$112.50</dd></div>
+<div><dt>30 tables</dt><dd class="num">$3,375</dd></div><div><dt>40 tables</dt><dd class="num">$4,500</dd></div></dl>
+<button type="button" class="ghost" data-preset="favors">Start building from this</button></div></article></div>
+  <p class="note">Illustrative render — shows the look on a banquet table. Not a photo of your venue; your pieces are the ones in the menu.</p>
+</div></section>
+
+<div class="why"><div class="wrap why-g"><h2>How most clients order</h2><div><p>Our team builds every piece from fresh plants we source from our growers in Florida, plus some we grow here locally. Clients find the most success with one of two approaches:</p><ol class="why-l"><li><b>Planted bowls on each table.</b> One garden bowl, succulent dish or bromeliad bowl per table — or mix and match two or three.</li><li><b>Individual succulents.</b> A small potted succulent at each place setting for guests to take home, on its own or alongside a bowl.</li></ol><p class="why-c">Building in our standard sizes keeps the work simple, the price low, and every table looking the same.</p></div></div></div>
+
+<section id="menu"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">The menu</p><h2>Every piece, with its price</h2></div>
+    <p>Succulent dishes and bromeliad bowls are made to order; we confirm the full count with our grower when you book.</p></div>
+  <p class="price-note">Prices shown are per piece with our 10% nonprofit discount applied. Regular prices are shown for reference.</p>
+  <article class="fam" id="fam-garden">
+<figure class="fam-lead"><img src="img/garden-8.jpg" alt="An 8-inch garden bowl of tropical foliage in a carved brown ceramic bowl, in the greenhouse"></figure>
+<div class="fam-b"><div class="fam-h"><h3>Garden bowls</h3></div><p>Lush tropical foliage — dieffenbachia, croton, syngonium, pothos — planted together in a glazed ceramic bowl. Our most popular piece: full, green, and easy to keep for years.</p>
+<ul class="sizes"><li><img src="img/garden-6.jpg" alt="6&quot; garden bowl">
+<div class="sz"><b>6&quot; garden bowl</b><span>Compact; 3–4 plants</span></div>
+<div class="pr"><span class="reg num">Regular $35.00</span><span class="np num">$31.50</span></div></li><li><img src="img/garden-8.jpg" alt="8&quot; garden bowl">
+<div class="sz"><b>8&quot; garden bowl</b><span>The classic table centerpiece</span></div>
+<div class="pr"><span class="reg num">Regular $45.00</span><span class="np num">$40.50</span></div></li><li><img src="img/garden-10.jpg" alt="10&quot; garden bowl">
+<div class="sz"><b>10&quot; garden bowl</b><span>Generous and full</span></div>
+<div class="pr"><span class="reg num">Regular $70.00</span><span class="np num">$63.00</span></div></li></ul></div></article><article class="fam" id="fam-succulent">
+<figure class="fam-lead"><img src="img/succulent-6-trio.jpg" alt="Three 6-inch succulent dishes side by side"></figure>
+<div class="fam-b"><div class="fam-h"><h3>Succulent dishes</h3><span class="mto">Made to order</span></div><p>Assorted succulents planted in a low ceramic bowl and finished with stones. Sculptural, low enough to talk over, and almost no care at home.</p>
+<ul class="sizes"><li><img src="img/succulent-6.jpg" alt="6&quot; succulent dish">
+<div class="sz"><b>6&quot; succulent dish</b><span>Five succulents</span></div>
+<div class="pr"><span class="reg num">Regular $45.00</span><span class="np num">$40.50</span></div></li><li><img src="img/succulent-8.jpg" alt="8&quot; succulent dish">
+<div class="sz"><b>8&quot; succulent dish</b><span>Nine succulents, softer and trailing</span></div>
+<div class="pr"><span class="reg num">Regular $70.00</span><span class="np num">$63.00</span></div></li></ul></div></article><article class="fam" id="fam-bromeliad">
+<figure class="fam-lead"><img src="img/bromeliad-10.jpg" alt="A bromeliad bowl with red, yellow and magenta blooms, in the greenhouse"></figure>
+<div class="fam-b"><div class="fam-h"><h3>Bromeliad bowls</h3><span class="mto">Made to order</span></div><p>Three bromeliads with bright red, yellow and magenta blooms that last for weeks. The most color we offer, in one piece.</p>
+<ul class="sizes"><li><img src="img/bromeliad-10.jpg" alt="10&quot; bromeliad bowl">
+<div class="sz"><b>10&quot; bromeliad bowl</b><span>Three blooming bromeliads</span></div>
+<div class="pr"><span class="reg num">Regular $70.00</span><span class="np num">$63.00</span></div></li></ul></div></article><article class="fam" id="fam-basket">
+<figure class="fam-lead"><img src="img/basket-10.jpg" alt="A 10-inch garden basket with pink kalanchoe and foliage"></figure>
+<div class="fam-b"><div class="fam-h"><h3>Garden baskets</h3></div><p>Mixed foliage — sometimes with a flowering plant — in a woven basket with a handle. A classic gift look.</p>
+<ul class="sizes"><li><img src="img/basket-6.jpg" alt="6&quot; garden basket">
+<div class="sz"><b>6&quot; garden basket</b><span>Small mixed basket</span></div>
+<div class="pr"><span class="reg num">Regular $35.00</span><span class="np num">$31.50</span></div></li><li><img src="img/basket-8.jpg" alt="8&quot; garden basket">
+<div class="sz"><b>8&quot; garden basket</b><span>Medium mixed basket</span></div>
+<div class="pr"><span class="reg num">Regular $45.00</span><span class="np num">$40.50</span></div></li><li><img src="img/basket-10.jpg" alt="10&quot; garden basket">
+<div class="sz"><b>10&quot; garden basket</b><span>Large, often with a bloom</span></div>
+<div class="pr"><span class="reg num">Regular $60.00</span><span class="np num">$54.00</span></div></li></ul></div></article><article class="fam" id="fam-single">
+<figure class="fam-lead"><img src="img/succulent-4.jpg" alt="Small succulents in clay terracotta pots"></figure>
+<div class="fam-b"><div class="fam-h"><h3>Single succulents</h3></div><p>One succulent per pot — our simplest, lowest-cost option. On their own they read small on a banquet round, so they work best as a take-home favor at each place setting.</p>
+<ul class="sizes"><li><img src="img/succulent-2.jpg" alt="2&quot; succulent">
+<div class="sz"><b>2&quot; succulent</b><span>Favor size; one per guest</span></div>
+<div class="pr"><span class="reg num">Regular $10.00</span><span class="np num">$9.00</span></div></li><li><img src="img/succulent-4.jpg" alt="4&quot; succulent">
+<div class="sz"><b>4&quot; succulent</b><span>In a classic clay pot</span></div>
+<div class="pr"><span class="reg num">Regular $18.00</span><span class="np num">$16.20</span></div></li></ul></div></article>
+  <p class="note">Product photos are real pieces our team has made, photographed in the greenhouse. Each one is planted by hand, so plants and pot finishes vary a little from piece to piece.</p>
+</div></section>
+
+<section class="white" id="build"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Build your own</p><h2>Mix your own table</h2></div>
+    <p>Choose how many of each piece go on one table. The total updates as you go. One to three centerpieces per table, plus a favor at each seat if you like.</p></div>
+  <div class="builder">
+    <ul class="b-list"><li class="b-row" data-id="garden6"><img src="img/garden-6.jpg" alt="">
+<div class="b-name"><span>6&quot; garden bowl</span><span class="num muted">$31.50 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 6&quot; garden bowl">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 6&quot; garden bowl">+</button></div></li><li class="b-row" data-id="garden8"><img src="img/garden-8.jpg" alt="">
+<div class="b-name"><span>8&quot; garden bowl</span><span class="num muted">$40.50 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 8&quot; garden bowl">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 8&quot; garden bowl">+</button></div></li><li class="b-row" data-id="garden10"><img src="img/garden-10.jpg" alt="">
+<div class="b-name"><span>10&quot; garden bowl</span><span class="num muted">$63.00 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 10&quot; garden bowl">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 10&quot; garden bowl">+</button></div></li><li class="b-row" data-id="succ6"><img src="img/succulent-6.jpg" alt="">
+<div class="b-name"><span>6&quot; succulent dish</span><span class="num muted">$40.50 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 6&quot; succulent dish">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 6&quot; succulent dish">+</button></div></li><li class="b-row" data-id="succ8"><img src="img/succulent-8.jpg" alt="">
+<div class="b-name"><span>8&quot; succulent dish</span><span class="num muted">$63.00 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 8&quot; succulent dish">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 8&quot; succulent dish">+</button></div></li><li class="b-row" data-id="brom10"><img src="img/bromeliad-10.jpg" alt="">
+<div class="b-name"><span>10&quot; bromeliad bowl</span><span class="num muted">$63.00 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 10&quot; bromeliad bowl">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 10&quot; bromeliad bowl">+</button></div></li><li class="b-row" data-id="basket6"><img src="img/basket-6.jpg" alt="">
+<div class="b-name"><span>6&quot; garden basket</span><span class="num muted">$31.50 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 6&quot; garden basket">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 6&quot; garden basket">+</button></div></li><li class="b-row" data-id="basket8"><img src="img/basket-8.jpg" alt="">
+<div class="b-name"><span>8&quot; garden basket</span><span class="num muted">$40.50 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 8&quot; garden basket">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 8&quot; garden basket">+</button></div></li><li class="b-row" data-id="basket10"><img src="img/basket-10.jpg" alt="">
+<div class="b-name"><span>10&quot; garden basket</span><span class="num muted">$54.00 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 10&quot; garden basket">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 10&quot; garden basket">+</button></div></li><li class="b-row" data-id="succ2"><img src="img/succulent-2.jpg" alt="">
+<div class="b-name"><span>2&quot; succulent</span><span class="num muted">$9.00 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 2&quot; succulent">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 2&quot; succulent">+</button></div></li><li class="b-row" data-id="succ4"><img src="img/succulent-4.jpg" alt="">
+<div class="b-name"><span>4&quot; succulent</span><span class="num muted">$16.20 each</span></div>
+<div class="step"><button type="button" class="dec" aria-label="One fewer 4&quot; succulent">−</button>
+<output class="num" aria-live="polite">0</output>
+<button type="button" class="inc" aria-label="One more 4&quot; succulent">+</button></div></li></ul>
+    <aside class="sum" aria-label="Your table">
+      <h3>Your table</h3>
+      <span class="lbl">Start from an idea</span>
+      <div class="chips"><button type="button" class="chip" data-chip="trio">Garden bowl + two succulent dishes</button><button type="button" class="chip" data-chip="one">One garden bowl</button><button type="button" class="chip" data-chip="bromeliad">Bromeliad bowl</button><button type="button" class="chip" data-chip="favors">Garden bowl + guest favors</button><button type="button" class="chip" data-chip="clear">Clear</button></div>
+      <ul class="lines" id="lines"></ul>
+      <div class="res"><div><span class="k">Per table</span><span class="v num" id="per">$0.00</span></div>
+        <div><span class="k">Pieces</span><span class="num" id="pcs" style="font-size:15px">0</span></div></div>
+      <span class="lbl">Number of tables</span>
+      <div class="seg" role="group" aria-label="Number of tables">
+        <button type="button" data-n="30" aria-pressed="true">30</button><button type="button" data-n="40" aria-pressed="false">40</button>
+        <input id="other" type="number" inputmode="numeric" min="1" max="499" placeholder="Other" aria-label="Other number of tables"></div>
+      <div class="res"><div class="total"><span class="k">Total for <span id="tlabel">30 tables</span></span><span class="v num" id="total">$0</span></div>
+        <div><span class="k">50% deposit to book</span><span class="num" id="dep">$0</span></div></div>
+      <p class="warn" id="warn" aria-live="polite"></p>
+      <p class="fine">Includes our 10% nonprofit discount and delivery to the Grand Hyatt Buckhead. Sales tax not included.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="details"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">The details</p><h2>Simple to order, delivered to the Hyatt</h2></div></div>
+  <div class="det">
+    <div><h3>Included</h3><ul class="ticks"><li>Our 10% nonprofit discount — already applied to every price</li><li>Delivery to the Grand Hyatt Buckhead</li><li>3-day healthy-on-delivery guarantee</li></ul><p class="deliv">We deliver everything to the Grand Hyatt Buckhead ahead of your event. If you’d like us to set the pieces out on the tables, just ask — we’re happy to.</p></div>
+    <div><h3>Terms</h3><dl class="terms"><div><dt>Deposit.</dt> <dd>50% books your order; the balance is due on delivery.</dd></div><div><dt>Timing.</dt> <dd>Pieces take 7–14 days to build once the order is confirmed.</dd></div><div><dt>Minimum.</dt> <dd>$1,000 order minimum. Every table idea here clears it.</dd></div><div><dt>Tax.</dt> <dd>Prices do not include sales tax.</dd></div></dl></div>
+    <div><h3>How it works</h3><ol class="steps"><li><b>Choose.</b> Pick a table idea, or build your own, and confirm your table count.</li><li><b>Book.</b> A 50% deposit reserves your order and your plants.</li><li><b>Build.</b> Your pieces are planted and finished over 7–14 days.</li><li><b>Deliver.</b> We bring everything to the Grand Hyatt Buckhead before your event.</li></ol></div>
+  </div>
+  <div class="close">
+    <div class="season"><h3>A note on native Georgia plants</h3><p>You asked about native Georgia plants, and we want to be straight with you about the season. Early March is still late winter in Atlanta: most native perennials are dormant, more bare stem than centerpiece. So we plant with greenhouse-grown indoor plants and succulents, which look full in March and keep going at home afterward. If any Georgia-grown seasonal accents are looking their best that week, we will happily work them in.</p><p class="muted" style="margin:0">After the event: bright, indirect light. Water garden bowls and baskets when the top of the soil is dry; succulents only every couple of weeks; bromeliads by filling the center cup.</p></div>
+    <div class="next"><h3>Next step</h3><p>Let us know if this is in the right ballpark. If something catches your eye, we can jump on a quick call or trade a few emails to dial it in, and we’ll put together a firm quote.</p><p style="font-size:15px">Before delivery we’ll also need the hotel’s delivery window and any vendor requirements.</p>
+      <div class="contact">Atlanta Houseplants<br>(404) 977-4539<br><a href="mailto:service@atlantahouseplants.com">service@atlantahouseplants.com</a><br><a href="https://atlantahouseplants.com">atlantahouseplants.com</a></div></div>
+  </div>
+</div></section>
+<section class="white" id="gallery"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Gallery</p><h2>From the greenhouse</h2></div><p>A look at real pieces like the ones on your menu, photographed on the greenhouse benches. Pots and plant mixes rotate with what’s growing best. If you’d like a particular color, or neutral pots only, just tell us.</p></div>
+  <div class="gallery"><figure><img src="img/g-garden-large.jpg" alt="Garden bowl, full tropical mix" loading="lazy" width="720" height="900"><figcaption>Garden bowl, full tropical mix</figcaption></figure><figure><img src="img/g-succulent-white.jpg" alt="Succulent dish" loading="lazy" width="720" height="900"><figcaption>Succulent dish</figcaption></figure><figure><img src="img/g-bromeliad-pot.jpg" alt="Bromeliad bowl" loading="lazy" width="720" height="900"><figcaption>Bromeliad bowl</figcaption></figure><figure><img src="img/g-basket-kalanchoe.jpg" alt="Garden basket with kalanchoe" loading="lazy" width="720" height="900"><figcaption>Garden basket with kalanchoe</figcaption></figure><figure><img src="img/g-garden-classic.jpg" alt="8&quot; garden bowl" loading="lazy" width="720" height="900"><figcaption>8&quot; garden bowl</figcaption></figure><figure><img src="img/g-succulent-8.jpg" alt="8&quot; succulent dish" loading="lazy" width="720" height="900"><figcaption>8&quot; succulent dish</figcaption></figure><figure><img src="img/g-garden-blue-white.jpg" alt="Garden bowl, blue-and-white pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, blue-and-white pot</figcaption></figure><figure><img src="img/g-basket-calathea.jpg" alt="Garden basket" loading="lazy" width="720" height="900"><figcaption>Garden basket</figcaption></figure><figure><img src="img/g-bench-colorful.jpg" alt="Garden bowls on the bench" loading="lazy" width="720" height="900"><figcaption>Garden bowls on the bench</figcaption></figure><figure><img src="img/g-succulent-close.jpg" alt="Succulent dish, up close" loading="lazy" width="720" height="900"><figcaption>Succulent dish, up close</figcaption></figure><figure><img src="img/g-garden-ribbed.jpg" alt="Garden bowl, ribbed pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, ribbed pot</figcaption></figure><figure><img src="img/g-basket-syngonium.jpg" alt="Garden basket, pink syngonium" loading="lazy" width="720" height="900"><figcaption>Garden basket, pink syngonium</figcaption></figure><figure><img src="img/g-garden-marble.jpg" alt="6&quot; garden bowl" loading="lazy" width="720" height="900"><figcaption>6&quot; garden bowl</figcaption></figure><figure><img src="img/g-bromeliad-close.jpg" alt="Bromeliad bowl, up close" loading="lazy" width="720" height="900"><figcaption>Bromeliad bowl, up close</figcaption></figure><figure><img src="img/g-garden-glazed.jpg" alt="Garden bowl, glazed pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, glazed pot</figcaption></figure><figure><img src="img/g-basket-croton.jpg" alt="Garden basket with croton" loading="lazy" width="720" height="900"><figcaption>Garden basket with croton</figcaption></figure><figure><img src="img/g-bench-assortment.jpg" alt="A bench of finished bowls" loading="lazy" width="720" height="900"><figcaption>A bench of finished bowls</figcaption></figure><figure><img src="img/g-succulent-terracotta.jpg" alt="4&quot; succulents in clay pots" loading="lazy" width="720" height="900"><figcaption>4&quot; succulents in clay pots</figcaption></figure><figure><img src="img/g-garden-dieffenbachia.jpg" alt="Garden bowl with dieffenbachia" loading="lazy" width="720" height="900"><figcaption>Garden bowl with dieffenbachia</figcaption></figure><figure><img src="img/g-basket-8.jpg" alt="8&quot; garden basket" loading="lazy" width="720" height="900"><figcaption>8&quot; garden basket</figcaption></figure><figure><img src="img/g-bench-blue-brown.jpg" alt="Garden bowls, ready to go" loading="lazy" width="720" height="900"><figcaption>Garden bowls, ready to go</figcaption></figure><figure><img src="img/g-succulent-tray.jpg" alt="2&quot; succulents, assorted" loading="lazy" width="720" height="900"><figcaption>2&quot; succulents, assorted</figcaption></figure><figure><img src="img/g-garden-philodendron.jpg" alt="Garden bowl with philodendron" loading="lazy" width="720" height="900"><figcaption>Garden bowl with philodendron</figcaption></figure><figure><img src="img/g-garden-mustard.jpg" alt="Garden bowl, mustard pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, mustard pot</figcaption></figure><figure><img src="img/g-bench-terracotta.jpg" alt="Benches of finished pieces" loading="lazy" width="720" height="900"><figcaption>Benches of finished pieces</figcaption></figure><figure><img src="img/g-garden-blue.jpg" alt="Garden bowls, textured pots" loading="lazy" width="720" height="900"><figcaption>Garden bowls, textured pots</figcaption></figure><figure><img src="img/g-garden-cordyline.jpg" alt="Garden bowl with cordyline" loading="lazy" width="720" height="900"><figcaption>Garden bowl with cordyline</figcaption></figure><figure><img src="img/g-bench-decorative.jpg" alt="Decorative pots, mixed foliage" loading="lazy" width="720" height="900"><figcaption>Decorative pots, mixed foliage</figcaption></figure></div>
+</div></section>
+
+<footer><div class="wrap">Atlanta Houseplants · Prepared for Global Alzheimer’s Platform Foundation · Prices include our 10% nonprofit discount and delivery; sales tax not included · December 2026 · draft for review</div></footer>
+<script>
+{
+const P=[{"id": "garden6", "label": "6\" garden bowl", "price": 31.5}, {"id": "garden8", "label": "8\" garden bowl", "price": 40.5}, {"id": "garden10", "label": "10\" garden bowl", "price": 63.0}, {"id": "succ6", "label": "6\" succulent dish", "price": 40.5}, {"id": "succ8", "label": "8\" succulent dish", "price": 63.0}, {"id": "brom10", "label": "10\" bromeliad bowl", "price": 63.0}, {"id": "basket6", "label": "6\" garden basket", "price": 31.5}, {"id": "basket8", "label": "8\" garden basket", "price": 40.5}, {"id": "basket10", "label": "10\" garden basket", "price": 54.0}, {"id": "succ2", "label": "2\" succulent", "price": 9.0}, {"id": "succ4", "label": "4\" succulent", "price": 16.2}], LOOKS=[{"id": "trio", "items": [["garden8", 1], ["succ6", 2]]}, {"id": "one", "items": [["garden8", 1]]}, {"id": "bromeliad", "items": [["brom10", 1]]}, {"id": "favors", "items": [["garden8", 1], ["succ2", 8]]}], MIN=1000;
+const q={}; P.forEach(p=>q[p.id]=0);
+let tables=30;
+const cents=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=v=>Math.abs(v-Math.round(v))<0.005?'$'+Math.round(v).toLocaleString('en-US'):cents(v);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function render(){
+  let per=0, n=0; const lines=[];
+  P.forEach(p=>{const k=q[p.id]; per+=k*p.price; n+=k;
+    const row=document.querySelector(`.b-row[data-id="${p.id}"]`);
+    row.querySelector('output').textContent=k; row.classList.toggle('on',k>0);
+    row.querySelector('.dec').disabled=k===0; row.querySelector('.inc').disabled=k>=12;
+    if(k) lines.push(`<li><span>${k} × ${p.label}</span><span class="num">${cents(k*p.price)}</span></li>`);});
+  per=Math.round(per*100)/100;
+  $('#lines').innerHTML=lines.join('')||'<li><span>Add pieces with the + buttons.</span></li>';
+  const total=Math.round(per*tables*100)/100;
+  $('#per').textContent=cents(per); $('#pcs').textContent=n+' per table · '+(n*tables)+' total';
+  $('#total').textContent=fmt(total); $('#dep').textContent=fmt(Math.round(total*50)/100);
+  $('#tlabel').textContent=tables+' tables';
+  $('#warn').textContent = per>0 && total<MIN ? `Below our $1,000 order minimum — add a piece, or ${Math.ceil(MIN/per)}+ tables.` : '';
+}
+$$('.b-row').forEach(r=>{const id=r.dataset.id;
+  r.querySelector('.inc').addEventListener('click',()=>{q[id]=Math.min(12,q[id]+1);render();});
+  r.querySelector('.dec').addEventListener('click',()=>{q[id]=Math.max(0,q[id]-1);render();});});
+function setTables(n,btn){tables=n;$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));render();}
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{$('#other').value='';setTables(+b.dataset.n,b);}));
+$('#other').addEventListener('input',e=>{const v=parseInt(e.target.value,10); if(v>0&&v<500) setTables(v,null);});
+function preset(id){const l=LOOKS.find(x=>x.id===id); P.forEach(p=>q[p.id]=0); l.items.forEach(([pid,k])=>q[pid]=k); render();}
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{preset(b.dataset.preset); document.getElementById('build').scrollIntoView({block:'start'});}));
+$$('.chip[data-chip]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.chip==='clear'){P.forEach(p=>q[p.id]=0);render();} else preset(b.dataset.chip);}));
+preset('trio');
+}
+</script>
+</body>
+</html>
