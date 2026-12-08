@@ -40,7 +40,9 @@ includes hand delivery and placement on every table at the Hyatt.
 | `proposal-v1/spec.json` | The machine spec the v1.0 was compiled from (options, SKUs, copy, table counts). |
 | `proposal-v1/gifting_skus.json` | SKU catalogue: dimensions, plant counts, cost, sell price, descriptions. |
 | `images/usable/` | The 7 photographs worth using. See `images/README.md` for scores and flaws. |
+| `images/batch-01/` … `batch-07/` | 26 nursery photos of the real bowls, baskets, pots, succulents and cacti — documentary proof, scored per file. Start at `images/README.md`. |
 | `images/reference/` | Every other image we hold — mostly **not** usable as heroes. Context only. |
+| `images/internal-portfolio/` | ⚠️ A real installed centerpiece at table height, **quarantined** (another client's banner in frame). Internal and art-direction only — never in the proposal. Read its README. |
 | `images/brand/` | AHP / AWP logo marks (SVG). |
 
 ---

@@ -32,6 +32,36 @@ produce goes to the client without his approval.**
 7. `IMAGE-BRIEF.md` and `images/README.md` — what photography we have, what is missing.
 8. `proposal-v1/spec.json` — the spec v1.0 was generated from; reuse its language where it is good.
 
+## The image corpus (updated Dec 8, 2026)
+
+Geoff walked the grower's greenhouse and shot the actual product. Everything is filed, scored and
+annotated — **do not re-derive verdicts, read them.**
+
+- `images/usable/` — **7 real product shots, 6–9/10.** The three strongest: `hero-bowls.jpg`,
+  `mini-succulent.jpg`, `dish-white.jpg`. Use these for insets and details.
+- `images/batch-01/` … `batch-07/` — **26 nursery photos** of the real bowls, baskets, decorative pots,
+  succulents and cacti. All 2–5/10 as heroes: greenhouse aisle, flat light, clutter. They are
+  **documentary proof of the product**, not hero material. Each batch has a `README.md` with a
+  per-file score, the blocking flaw, and crop guidance, plus a contact sheet.
+- `images/reference/` — everything else we hold. Context only.
+- `images/internal-portfolio/` — **⚠️ one real installed centerpiece on a real conference table.**
+  The best evidence in the repo and the only shot at true table height, **quarantined** because a
+  "GT Commercialization" banner is in the background. **It must never appear in this proposal in any
+  form** — read `internal-portfolio/README.md`, then use it only as art direction for generated
+  imagery (height 12–14", plain white textured ceramic, anthurium/fern/spiked-foliage language,
+  holds a six-to-eight-seat round).
+
+**Hard image rules, learned from the batches:**
+
+- Any frame with a **readable plant tag** is disqualified until retouched — cropping is not enough.
+- **No spines.** Cactus is out: injury risk on a crowded banquet round.
+- **No arched handles** on baskets — they sit in the middle of the round and break sightlines.
+- **Bromeliads are rejected** — bright bracts in a patterned metal pot read gift-shop novelty.
+- **Coloured and patterned pots are off-palette** (bright blue, mustard, patterned glazes). Neutral
+  only: white, ivory, sand, charcoal, clay.
+- Pink Syngonium in a rustic basket reads novelty, not premium. Colour only as a restrained accent.
+
+
 ## Deliverables
 
 1. **Web proposal** — a single responsive page (or a small static build), mobile-first, that reads as
@@ -81,10 +111,10 @@ The material is botanical, warm and quiet — the opposite of event-florist maxi
   for body (Instrument Sans / Inter), tabular figures for every price. Numbers must align in columns.
 - **Grid:** generous margins, 12-column, asymmetric — one dominant image per spread, text in a narrow
   measure (60–70 characters). White space is the premium signal; do not fill it.
-- **Photography:** the real images are shop shots. Use them as **insets and details**, cropped tight
-  and captioned honestly. For missing scenes (banquet table, tiers side by side, take-home) generate
-  per `IMAGE-BRIEF.md` and label each **"Illustrative render"** in the caption. Never present a
-  render as a photo of the client's event.
+- **Photography:** the real images are shop shots. Use `images/usable/` as **insets and details**, cropped
+  tight and captioned honestly. For missing scenes (banquet table, tiers side by side, take-home) generate
+  per `IMAGE-BRIEF.md` and label each **"Illustrative render"** in the caption. Never present a render as a
+  photo of the client's event, and never use anything from `images/internal-portfolio/`.
 - **Diagrams:** a clean overhead table-round diagram per tier, drawn as line art in forest on ivory,
   labelled in small caps. This is the piece v1.0 got closest to right — keep and improve it.
 - **Motion (web only):** restrained. A price number that counts up once when the table switcher
@@ -113,6 +143,8 @@ The material is botanical, warm and quiet — the opposite of event-florist maxi
 - [ ] No invented claims; the Georgia-natives paragraph is present and honest.
 - [ ] No internal cost or margin data anywhere in the deliverables.
 - [ ] Generated images are labelled illustrative; no faces, logos or venue branding.
+- [ ] No image carries a readable plant tag, a client banner, spines or an arched handle; nothing from
+      `images/internal-portfolio/` appears anywhere.
 - [ ] PDF is vector text, 6 pages max, and page 1 stands alone.
 - [ ] Web page loads without external dependencies that can rot (self-host fonts/images).
 - [ ] A one-page `v2/NOTES.md` lists what you changed, what you assumed, and anything you need Geoff
