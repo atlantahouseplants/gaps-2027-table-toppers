@@ -43,6 +43,13 @@ Per-file verdicts and crop guidance: `batch-01/README.md`. Contact sheet:
 `bowl-brown-glazed-mixed-02.jpg` is worth cropping (4/10). No readable text or tags in this batch.
 Per-file notes: `batch-02/README.md` · `contact-sheet-batch-02.jpg`.
 
+## Batch 03 — shelf displays (4 unique)
+
+`images/batch-03/` — four shelf/container shots, 2–4/10, reference only. Useful as **evidence of the
+grower's container palette** (bright blue, mustard, patterned glazes) — the argument for specifying
+neutral planters, not an illustration. One image in the batch was a byte-identical duplicate of
+batch-02's bowl and was not filed twice. Notes: `batch-03/README.md` · `contact-sheet-batch-03.jpg`.
+
 ## What this means for design
 
 There is **no** photograph of: a banquet round set with three centerpieces at correct scale; the
