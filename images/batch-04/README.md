@@ -26,6 +26,7 @@ retouching job, not a crop.
 
 ## Running total
 
-20 unique photographs filed across batches 01–04. Not one of them is a styled event shot; the
+**15 unique photographs** filed across batches 01–04 (4 / 3 / 4 / 4 — the batch-03 duplicate is
+excluded). Not one of them is a styled event shot; the
 greenhouse aisle is the whole story. That is fine — they prove the product honestly — but the
 proposal still needs the generated/styled images in `IMAGE-BRIEF.md` to carry the visual argument.

@@ -58,7 +58,8 @@ Verdict: 3–5/10, reference only. **The bromeliads are explicitly rejected** �
 patterned metal pot read gift-shop novelty at a banquet table, not premium. Notes:
 `batch-04/README.md` · `contact-sheet-batch-04.jpg`.
 
-**Total filed across all batches: 20 unique photographs.** Every one is a greenhouse-aisle shot;
+**Total filed across all batches: 15 unique photographs** (batch 01: 4 · 02: 3 · 03: 4 · 04: 4 —
+one duplicate in batch 03 excluded). Every one is a greenhouse-aisle shot;
 none is a styled event image. Tag rule: any frame with a readable plant tag is disqualified until
 retouched, not merely cropped.
 
