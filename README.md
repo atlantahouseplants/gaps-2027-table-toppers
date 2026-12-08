@@ -59,5 +59,6 @@ includes hand delivery and placement on every table at the Hyatt.
 ## Rules
 
 - Do not invent pricing, availability, lead times, or client quotes. If a number is not in this repo, ask.
+- **Prices are verified against Southland's Jan 1 2026 list — but the succulent dishes are "By Request" and the 8" row has an unexplained second price. Read `brief/03-pricing-and-options.md` → "Price verification" before treating any cost as firm.**
 - "Native Georgia plants" is a **seasonal note**, not a line item — early March is late winter here.
 - Nothing goes to the client without Geoff's approval. This repo is private: it contains client contact details and internal cost/margin data.

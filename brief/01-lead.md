@@ -44,8 +44,47 @@ Houseplants"*, Gmail `1a234701f29892e0`).
 **Still owed to her:** she has never received a correct reply. A corrected reply is drafted and
 waiting on Geoff's approval — nothing has been sent.
 
-## Why this matters for the design
+## What this matters for the design
 
 She came in expecting a **gift/event** conversation and got an **office-plant** one. The proposal
 should read like an event vendor's document — banquet tables, placement logistics, a take-home
 piece — not like an office plant-care program.
+
+---
+
+## The complete form payload (every field the lead engine stored)
+
+Pulled from `GET /leads/72` on 2026-12-08. This is the whole submission — nothing is held back.
+
+| Field | Value |
+|---|---|
+| `id` | 72 |
+| `created_at` / `submitted_at` | 2026-11-25 16:17:27 UTC (11:17 AM ET) |
+| `first_name` / `last_name` | Amy / Thompson |
+| `company` | Global Alzheimer's Platform Foundation |
+| `email` | athompson@globalalzplatform.org |
+| `phone` | 9139827950 |
+| `form_type` | quote |
+| `source` | Website Quote Form |
+| `page` (submitted from) | `/office-plants` |
+| `landingPage` | `/corporate-gifting` |
+| `referrer` / `firstReferrer` | `https://www.google.com/` |
+| `channel` / `firstChannel` | search |
+| `howHeard` | Google search |
+| `spaceSize` | 3,000 – 10,000 sq ft |
+| `timeline` | 1 – 3 months |
+| `message` | *(verbatim above)* |
+| `tags` | `["quote"]` |
+| `firstSeen` | 2026-11-25 16:06:25 UTC — **11 minutes before submitting** |
+| `utmSource` / `utmMedium` / `utmCampaign` / `utmContent` | all empty |
+| `walkthrough_pref_json` | empty |
+| `status` (lead) | `contacted` |
+| `score` / `score_reasons` | `hot` — company given; metro-ATL mention; space size implies a $500+/mo program |
+
+**What the form did NOT capture:** no budget figure, no job title, no attendee count beyond her
+"~120 (4 per table)", no billing contact, no decision-maker, no venue contact, no delivery window.
+If the proposal needs any of those, it has to ask or leave it open — it cannot infer them.
+
+**Provenance caveat:** "Office Manager / Executive Assistant" is **not** a form field. It comes from
+the contact record, not from her submission — treat it as unverified until she confirms it.
+

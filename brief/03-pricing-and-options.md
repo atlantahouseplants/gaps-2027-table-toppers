@@ -60,3 +60,44 @@ Unused here but in the catalogue: 2" succulents ($8 wrapped, $11 terracotta clas
 - **No nonprofit concession** (Geoff's open decision — hold at list or offer something).
 - **No printed card** with the foundation's name (open decision — offer and price, or skip).
 - **No tall or floral centerpieces** — she ruled those out on the call.
+
+---
+
+## Price verification — 2026-12-08
+
+Checked every SKU used in this proposal against `~/ahp-digital/procurement/southland-price-list-jan2026.xlsx`
+(and the xlsx cells directly, not only the parsed JSON). **All seven numbers below match the vendor
+file exactly:**
+
+| SKU | Vendor price | Status in the file |
+|---|---|---|
+| 6.0" Dish Garden XS | $14.40 | Available |
+| 8.0" Dish Garden S | $18.70 | Available |
+| 10.0" Dish Garden L | $30.90 | Available |
+| 6.0" Succulent Garden (5 × 2.5") | $19.60 | **By Request** |
+| 8.0" Succulent Garden (9 × 2.5") | $30.50 | **By Request** |
+| 6.0" Euro Basket Garden XS | $14.30 | Available |
+| 8.0" Euro Basket Garden S | $19.90 | Available |
+| 10.0" Euro Basket Garden M | $25.50 | Available |
+
+### Three things must be resolved before this quote goes firm
+
+1. **Both succulent dishes are "By Request", not "Available".** The dish gardens are standing stock;
+   the succulent gardens are made/ordered. Availability at 90–120 pieces in late February is not
+   guaranteed by the price list. Confirm with Chris.
+2. **The 8" Succulent Garden row carries a stray `28.75`** in the column after "Product Line" — every
+   other row on that sheet leaves that column blank. It is in the vendor's own file, so it is not a
+   parsing artifact, but it is unexplained. At 60–80 pieces that is a $105–$140 swing in cost.
+   **Confirm with Chris before quoting.**
+3. **The list is effective Jan 1, 2026 — eleven months old.** No 2027 list has arrived (Gmail search
+   for Southland pricing through 2026-12-08 returns only order confirmations and the poinsettia
+   sheet). Ask for a current list or written confirmation of these eight lines.
+
+**Tier C's $7.50 landed cost is our estimate, not a vendor number:** 4" individual succulents are
+$4.40 and 4" assorted tropicals run $4.40–$4.90 in the same file; the extra ~$2.60–$3.10 covers the
+clay pot, soil, and hand-finishing. Label it an estimate wherever it appears.
+
+**Bottom line for the design build:** the sell prices and the three-tier math are internally correct.
+Whether Southland will honour them at these quantities in March 2027 is the open question — it is a
+phone call to Chris, not something the proposal can settle on its own.
+
