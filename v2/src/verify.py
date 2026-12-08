@@ -16,7 +16,7 @@ web = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\
 pdf = re.sub(r"\s+", " ", subprocess.run(["pdftotext", str(PDF), "-"], capture_output=True, text=True).stdout)
 BANNED = ["wholesale", "margin", "gross profit", "southland", "chris", "by request", "awp", "workplace plants",
           "in stock", "ready to ship", "elevate", "seamless", "curated", "unleash", "testimonial", "gt commercialization",
-          "7-day", "cactus", "cleared away", "packing", "placement on every table", "placed on every table",
+          "7-day", "cactus", "937-6056", "atlanta grower", "cleared away", "packing", "placement on every table", "placed on every table",
           "14.40", "18.70", "19.60", "30.50", "30.90", "25.50", "19.90", "14.30"]
 for name, txt in [("web", web), ("pdf", pdf)]:
     low = txt.lower()
@@ -28,7 +28,7 @@ for name, txt in [("web", web), ("pdf", pdf)]:
     for l in LOOKS:
         for n in (30, 40):
             check(money(per_table(l["items"]) * n) in txt, f"{name}: {l['name']} x{n} = {money(per_table(l['items'])*n)}")
-    for s_ in ["10% nonprofit discount", "$1,000", "50%", "7–14", "3-day", "late winter", "made to order", "illustrative render", "just ask"]:
+    for s_ in ["977-4539", "growers in florida", "10% nonprofit discount", "$1,000", "50%", "7–14", "3-day", "late winter", "made to order", "illustrative render", "just ask"]:
         check(s_.lower() in low, f"{name}: mentions {s_}")
 
 info = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True).stdout

@@ -33,3 +33,8 @@
 - **"From our grower's greenhouse"** is the last section. The web page shows 16 photos and the PDF shows the best 12 on page 7. They're real bench photos with no readable plant tags and no cactus.
 - **The gallery includes the colored pots** (blue, mustard, blue-and-white). The copy says pots rotate with the grower's stock and offers neutral-only on request.
 - **The PDF is now 7 pages.** The old 6-page cap in `HANDOFF.md` predates this request.
+
+## Dec 8, 6:20 pm
+- **Phone number:** (404) 977-4539 everywhere in the menu. `brief/06` still lists (404) 937-6056; it's left as the record.
+- **Sourcing copy** now says fresh plants from our growers in Florida plus some grown locally, built by our team.
+- **The "How most clients order" band** names the two approaches: planted bowls per table (one each, or mix and match), and individual succulents at each seat.

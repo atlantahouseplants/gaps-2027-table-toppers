@@ -76,6 +76,11 @@ dl{margin:0}
 .why{background:var(--forest);color:var(--ivory);border-radius:7pt;padding:13pt 16pt;margin-top:12pt}
 .why h3{color:var(--ivory);font-size:17pt;margin-bottom:5pt}
 .why p{color:#E6E0D2;font-size:10pt;margin:0}
+.why-l{margin:6pt 0;padding:0;list-style:none;counter-reset:w}
+.why-l li{counter-increment:w;padding:2pt 0 2pt 17pt;position:relative;color:#E6E0D2;font-size:10pt}
+.why-l li::before{content:counter(w);position:absolute;left:0;top:2.5pt;width:11pt;height:11pt;border-radius:50%;background:var(--ivory);color:var(--forest);font-weight:600;font-size:7.5pt;display:grid;place-items:center}
+.why-l b{color:var(--ivory)}
+.why .why-c{font-size:9pt;color:#C9C2B2}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:22pt;align-items:end;margin-bottom:8pt}
 .intro p{font-size:10pt;color:var(--muted);margin:0}
 .ws{width:100%;border-collapse:collapse;margin-top:4pt}
@@ -158,6 +163,7 @@ def build():
                  f'<td class="r num">{unit(p["regular"])}</td><td class="p num">{unit(p["price"])}</td>'
                  f'<td class="num">{money(p["price"]*30)}</td><td class="num">{money(p["price"]*40)}</td><td><span class="box"></span></td></tr>' for p in PIECES)
     ex = "".join(f'<div><span>{esc(n)}</span><span class="num">{unit(per_table(it))} · {money(per_table(it)*30)} for 30</span></div>' for n, it in BUILD_EXAMPLES)
+    why_points = "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in WHY_POINTS)
     gal = "".join(f'<figure><img src="{IMG}{f}.jpg" alt="{esc(c)}"><figcaption>{esc(c)}</figcaption></figure>' for f, c, inp in GALLERY if inp)
     included = "".join(f"<li>{esc(x)}</li>" for x in INCLUDED)
     terms = "".join(f"<div><dt>{esc(a)}.</dt> <dd>{esc(b)}</dd></div>" for a, b in TERMS)
@@ -169,7 +175,7 @@ def build():
 <section class="page ivory">
   {head(f"Prepared for {esc(CLIENT['contact'])}<br>{esc(CLIENT['org'])}")}
   <div class="cover-t"><div><p class="kicker">Your annual conference · {CLIENT['dates']}</p><h1>Living centerpieces for your tables</h1></div>
-  <p class="lede">Four ways to set your banquet tables with real plants from our Atlanta grower, and the full menu of pieces with prices. Every price includes our 10% nonprofit discount and delivery to the {CLIENT['venue']}.</p></div>
+  <p class="lede">Four ways to set your banquet tables with fresh plants from our growers in Florida and here in Atlanta, and the full menu of pieces with prices. Every price includes our 10% nonprofit discount and delivery to the {CLIENT['venue']}.</p></div>
   <figure class="hero" style="margin-left:0;margin-right:0"><img src="../assets/renders/src-trio.jpg" alt="Illustrative render of a banquet table with an 8-inch garden bowl and two 6-inch succulent dishes."><figcaption class="cap">{esc(RENDER_NOTE)}</figcaption></figure>
   <table class="glance"><thead><tr><th>Four table ideas</th><th>Per table</th><th>30 tables</th><th>40 tables</th></tr></thead><tbody>{glance}</tbody></table>
   <p class="fine" style="margin-top:6pt">{esc(TABLE_NOTE)} Prices include our 10% nonprofit discount and delivery to the {CLIENT['venue']}; sales tax not included. A 50% deposit books your order.</p>
@@ -195,7 +201,7 @@ def build():
 <section class="page white">
   {head("The menu, continued")}
   {fam_block(F["basket"], True)}{fam_block(F["single"])}
-  <div class="why"><h3>Why we recommend ready-made pieces</h3><p>{esc(WHY_READY)}</p></div>
+  <div class="why"><h3>{esc(WHY_TITLE)}</h3><p>{esc(WHY_INTRO)}</p><ol class="why-l">{why_points}</ol><p class="why-c">{esc(WHY_CLOSE)}</p></div>
   <p class="cap" style="margin-top:8pt">{esc(PHOTO_NOTE)}</p>
   {foot(4)}
 </section>

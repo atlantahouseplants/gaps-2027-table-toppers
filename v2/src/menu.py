@@ -5,7 +5,7 @@ regular price ≈ 2.3x Southland cost; the client sees regular and nonprofit (re
 No cost or margin data lives in this file.
 """
 
-BRAND = {"name": "Atlanta Houseplants", "phone": "(404) 937-6056",
+BRAND = {"name": "Atlanta Houseplants", "phone": "(404) 977-4539",
          "email": "service@atlantahouseplants.com", "site": "atlantahouseplants.com"}
 CLIENT = {"org": "Global Alzheimer’s Platform Foundation", "contact": "Amy Thompson",
           "venue": "Grand Hyatt Buckhead", "dates": "March 1–3, 2027"}
@@ -107,9 +107,14 @@ for _l in LOOKS:
 
 DELIVERY = ("We deliver everything to the Grand Hyatt Buckhead ahead of your event. "
             "If you’d like us to set the pieces out on the tables, just ask — we’re happy to.")
-WHY_READY = ("Garden bowls, succulent dishes and bromeliad bowls arrive fully planted from our Atlanta grower. "
-             "That means less hand-work on our side, a lower price on yours, and the same finished look on every table. "
-             "It’s the route we recommend.")
+WHY_TITLE = "How most clients order"
+WHY_INTRO = ("Our team builds every piece from fresh plants we source from our growers in Florida, plus some we grow "
+             "here locally. Clients find the most success with one of two approaches:")
+WHY_POINTS = [
+    ("Planted bowls on each table", "One garden bowl, succulent dish or bromeliad bowl per table — or mix and match two or three."),
+    ("Individual succulents", "A small potted succulent at each place setting for guests to take home, on its own or alongside a bowl."),
+]
+WHY_CLOSE = "Building in our standard sizes keeps the work simple, the price low, and every table looking the same."
 INCLUDED = [
     "Our 10% nonprofit discount — already applied to every price",
     "Delivery to the Grand Hyatt Buckhead",
@@ -123,7 +128,7 @@ TERMS = [
 ]
 STEPS = [
     ("Choose", "Pick a table idea, or build your own, and confirm your table count."),
-    ("Book", "A 50% deposit reserves your order with our Atlanta grower."),
+    ("Book", "A 50% deposit reserves your order and your plants."),
     ("Build", "Your pieces are planted and finished over 7–14 days."),
     ("Deliver", "We bring everything to the Grand Hyatt Buckhead before your event."),
 ]
@@ -131,7 +136,7 @@ TABLE_NOTE = ("Your note said about 120 pieces at four per table — about 30 ta
               "Every price is shown for 30 tables, with 40 beside it in case the count is higher.")
 MTO_NOTE = "Succulent dishes and bromeliad bowls are made to order; we confirm the full count with our grower when you book."
 PRICE_NOTE = "Prices shown are per piece with our 10% nonprofit discount applied. Regular prices are shown for reference."
-PHOTO_NOTE = ("Product photos are real pieces from our grower, photographed in the greenhouse. Each one is planted by hand, "
+PHOTO_NOTE = ("Product photos are real pieces our team has made, photographed in the greenhouse. Each one is planted by hand, "
               "so plants and pot finishes vary a little from piece to piece.")
 RENDER_NOTE = "Illustrative render — shows the look on a banquet table. Not a photo of your venue; your pieces are the ones in the menu."
 GEORGIA = ("You asked about native Georgia plants, and we want to be straight with you about the season. "
@@ -153,8 +158,8 @@ BUILD_EXAMPLES = [
 ]
 
 # Gallery: (photo, caption, in_print)
-GALLERY_TITLE = "From our grower’s greenhouse"
-GALLERY_INTRO = ("A look at real pieces like the ones on your menu, photographed on the benches at our Atlanta grower. "
+GALLERY_TITLE = "From the greenhouse"
+GALLERY_INTRO = ("A look at real pieces like the ones on your menu, photographed on the greenhouse benches. "
                  "Pots and plant mixes rotate with what’s growing best. If you’d like a particular color, or neutral pots only, just tell us.")
 GALLERY = [
     ("g-garden-large", "Garden bowl, full tropical mix", True),

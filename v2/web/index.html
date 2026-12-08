@@ -78,6 +78,11 @@ figcaption,.cap{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:
 @media(min-width:900px){.why-g{grid-template-columns:1fr 1.4fr;gap:56px;align-items:center}}
 .why h2{color:var(--ivory)}
 .why p{color:#E6E0D2;font-size:18px;margin:0}
+.why-l{margin:16px 0;padding:0;list-style:none;counter-reset:w;display:grid;gap:12px}
+.why-l li{counter-increment:w;padding-left:40px;position:relative;color:#E6E0D2;font-size:17px;line-height:1.5}
+.why-l li::before{content:counter(w);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ivory);color:var(--forest);font-weight:600;font-size:14px;display:grid;place-items:center}
+.why-l b{color:var(--ivory);font-weight:600}
+.why .why-c{font-size:16px;color:#C9C2B2}
 /* menu families */
 .fam{display:grid;gap:22px;padding:28px 0;border-top:1px solid var(--rule)}
 .fam:first-of-type{border-top:0;padding-top:0}
@@ -174,7 +179,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--muted)}
 <section class="hero"><div class="wrap">
   <div class="hero-t">
     <div><p class="kicker">Your annual conference · March 1–3, 2027</p><h1>Living centerpieces for your tables</h1></div>
-    <p class="lede">Four ways to set your banquet tables with real plants from our Atlanta grower, the full menu of pieces with prices, and an easy way to build your own mix. Every price includes our 10% nonprofit discount and delivery to the Grand Hyatt Buckhead.</p>
+    <p class="lede">Four ways to set your banquet tables with fresh plants from our growers in Florida and here in Atlanta, the full menu of pieces with prices, and an easy way to build your own mix. Every price includes our 10% nonprofit discount and delivery to the Grand Hyatt Buckhead.</p>
   </div>
   <figure><img src="img/render-trio.jpg" width="1800" height="1200" alt="Illustrative render: a banquet table with an 8-inch garden bowl between two 6-inch succulent dishes."><figcaption>Illustrative render — shows the look on a banquet table. Not a photo of your venue; your pieces are the ones in the menu.</figcaption></figure>
   <ul class="facts"><li><b>March 1–3, 2027</b></li><li>Grand Hyatt Buckhead</li><li>Priced for 30 and 40 tables</li><li>10% nonprofit discount applied</li></ul>
@@ -215,7 +220,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--muted)}
   <p class="note">Illustrative render — shows the look on a banquet table. Not a photo of your venue; your pieces are the ones in the menu.</p>
 </div></section>
 
-<div class="why"><div class="wrap why-g"><h2>Why we recommend ready-made pieces</h2><p>Garden bowls, succulent dishes and bromeliad bowls arrive fully planted from our Atlanta grower. That means less hand-work on our side, a lower price on yours, and the same finished look on every table. It’s the route we recommend.</p></div></div>
+<div class="why"><div class="wrap why-g"><h2>How most clients order</h2><div><p>Our team builds every piece from fresh plants we source from our growers in Florida, plus some we grow here locally. Clients find the most success with one of two approaches:</p><ol class="why-l"><li><b>Planted bowls on each table.</b> One garden bowl, succulent dish or bromeliad bowl per table — or mix and match two or three.</li><li><b>Individual succulents.</b> A small potted succulent at each place setting for guests to take home, on its own or alongside a bowl.</li></ol><p class="why-c">Building in our standard sizes keeps the work simple, the price low, and every table looking the same.</p></div></div></div>
 
 <section id="menu"><div class="wrap">
   <div class="sec-head"><div><p class="kicker">The menu</p><h2>Every piece, with its price</h2></div>
@@ -259,7 +264,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--muted)}
 <div class="pr"><span class="reg num">Regular $10.00</span><span class="np num">$9.00</span></div></li><li><img src="img/succulent-4.jpg" alt="4&quot; succulent">
 <div class="sz"><b>4&quot; succulent</b><span>In a classic clay pot</span></div>
 <div class="pr"><span class="reg num">Regular $18.00</span><span class="np num">$16.20</span></div></li></ul></div></article>
-  <p class="note">Product photos are real pieces from our grower, photographed in the greenhouse. Each one is planted by hand, so plants and pot finishes vary a little from piece to piece.</p>
+  <p class="note">Product photos are real pieces our team has made, photographed in the greenhouse. Each one is planted by hand, so plants and pot finishes vary a little from piece to piece.</p>
 </div></section>
 
 <section class="white" id="build"><div class="wrap">
@@ -335,16 +340,16 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--muted)}
   <div class="det">
     <div><h3>Included</h3><ul class="ticks"><li>Our 10% nonprofit discount — already applied to every price</li><li>Delivery to the Grand Hyatt Buckhead</li><li>3-day healthy-on-delivery guarantee</li></ul><p class="deliv">We deliver everything to the Grand Hyatt Buckhead ahead of your event. If you’d like us to set the pieces out on the tables, just ask — we’re happy to.</p></div>
     <div><h3>Terms</h3><dl class="terms"><div><dt>Deposit.</dt> <dd>50% books your order; the balance is due on delivery.</dd></div><div><dt>Timing.</dt> <dd>Pieces take 7–14 days to build once the order is confirmed.</dd></div><div><dt>Minimum.</dt> <dd>$1,000 order minimum. Every table idea here clears it.</dd></div><div><dt>Tax.</dt> <dd>Prices do not include sales tax.</dd></div></dl></div>
-    <div><h3>How it works</h3><ol class="steps"><li><b>Choose.</b> Pick a table idea, or build your own, and confirm your table count.</li><li><b>Book.</b> A 50% deposit reserves your order with our Atlanta grower.</li><li><b>Build.</b> Your pieces are planted and finished over 7–14 days.</li><li><b>Deliver.</b> We bring everything to the Grand Hyatt Buckhead before your event.</li></ol></div>
+    <div><h3>How it works</h3><ol class="steps"><li><b>Choose.</b> Pick a table idea, or build your own, and confirm your table count.</li><li><b>Book.</b> A 50% deposit reserves your order and your plants.</li><li><b>Build.</b> Your pieces are planted and finished over 7–14 days.</li><li><b>Deliver.</b> We bring everything to the Grand Hyatt Buckhead before your event.</li></ol></div>
   </div>
   <div class="close">
     <div class="season"><h3>A note on native Georgia plants</h3><p>You asked about native Georgia plants, and we want to be straight with you about the season. Early March is still late winter in Atlanta: most native perennials are dormant, more bare stem than centerpiece. So we plant with greenhouse-grown indoor plants and succulents, which look full in March and keep going at home afterward. If any Georgia-grown seasonal accents are looking their best that week, we will happily work them in.</p><p class="muted" style="margin:0">After the event: bright, indirect light. Water garden bowls and baskets when the top of the soil is dry; succulents only every couple of weeks; bromeliads by filling the center cup.</p></div>
     <div class="next"><h3>Next step</h3><p>Reply with the look you like — or your own mix — and your table count. We will confirm the details and send the deposit request.</p><p style="font-size:15px">Before delivery we will also need the hotel’s delivery window and any vendor requirements.</p>
-      <div class="contact">Atlanta Houseplants<br>(404) 937-6056<br><a href="mailto:service@atlantahouseplants.com">service@atlantahouseplants.com</a><br><a href="https://atlantahouseplants.com">atlantahouseplants.com</a></div></div>
+      <div class="contact">Atlanta Houseplants<br>(404) 977-4539<br><a href="mailto:service@atlantahouseplants.com">service@atlantahouseplants.com</a><br><a href="https://atlantahouseplants.com">atlantahouseplants.com</a></div></div>
   </div>
 </div></section>
 <section class="white" id="gallery"><div class="wrap">
-  <div class="sec-head"><div><p class="kicker">Gallery</p><h2>From our grower’s greenhouse</h2></div><p>A look at real pieces like the ones on your menu, photographed on the benches at our Atlanta grower. Pots and plant mixes rotate with what’s growing best. If you’d like a particular color, or neutral pots only, just tell us.</p></div>
+  <div class="sec-head"><div><p class="kicker">Gallery</p><h2>From the greenhouse</h2></div><p>A look at real pieces like the ones on your menu, photographed on the greenhouse benches. Pots and plant mixes rotate with what’s growing best. If you’d like a particular color, or neutral pots only, just tell us.</p></div>
   <div class="gallery"><figure><img src="img/g-garden-large.jpg" alt="Garden bowl, full tropical mix" loading="lazy" width="720" height="900"><figcaption>Garden bowl, full tropical mix</figcaption></figure><figure><img src="img/g-succulent-white.jpg" alt="Succulent dish" loading="lazy" width="720" height="900"><figcaption>Succulent dish</figcaption></figure><figure><img src="img/g-bromeliad-pot.jpg" alt="Bromeliad bowl" loading="lazy" width="720" height="900"><figcaption>Bromeliad bowl</figcaption></figure><figure><img src="img/g-basket-kalanchoe.jpg" alt="Garden basket with kalanchoe" loading="lazy" width="720" height="900"><figcaption>Garden basket with kalanchoe</figcaption></figure><figure><img src="img/g-garden-glazed.jpg" alt="Garden bowl, glazed pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, glazed pot</figcaption></figure><figure><img src="img/g-succulent-8.jpg" alt="8&quot; succulent dish" loading="lazy" width="720" height="900"><figcaption>8&quot; succulent dish</figcaption></figure><figure><img src="img/g-garden-blue-white.jpg" alt="Garden bowl, blue-and-white pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, blue-and-white pot</figcaption></figure><figure><img src="img/g-basket-calathea.jpg" alt="Garden basket" loading="lazy" width="720" height="900"><figcaption>Garden basket</figcaption></figure><figure><img src="img/g-garden-marble.jpg" alt="6&quot; garden bowl" loading="lazy" width="720" height="900"><figcaption>6&quot; garden bowl</figcaption></figure><figure><img src="img/g-garden-ribbed.jpg" alt="Garden bowl, ribbed pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, ribbed pot</figcaption></figure><figure><img src="img/g-succulent-close.jpg" alt="Succulent dish, up close" loading="lazy" width="720" height="900"><figcaption>Succulent dish, up close</figcaption></figure><figure><img src="img/g-basket-syngonium.jpg" alt="Garden basket, pink syngonium" loading="lazy" width="720" height="900"><figcaption>Garden basket, pink syngonium</figcaption></figure><figure><img src="img/g-bromeliad-close.jpg" alt="Bromeliad bowl, up close" loading="lazy" width="720" height="900"><figcaption>Bromeliad bowl, up close</figcaption></figure><figure><img src="img/g-garden-mustard.jpg" alt="Garden bowl, mustard pot" loading="lazy" width="720" height="900"><figcaption>Garden bowl, mustard pot</figcaption></figure><figure><img src="img/g-garden-blue.jpg" alt="Garden bowls, textured pots" loading="lazy" width="720" height="900"><figcaption>Garden bowls, textured pots</figcaption></figure><figure><img src="img/g-garden-cordyline.jpg" alt="Garden bowl with cordyline" loading="lazy" width="720" height="900"><figcaption>Garden bowl with cordyline</figcaption></figure></div>
 </div></section>
 
