@@ -28,7 +28,7 @@ for name, txt in [("web", web), ("pdf", pdf)]:
     for l in LOOKS:
         for n in (30, 40):
             check(money(per_table(l["items"]) * n) in txt, f"{name}: {l['name']} x{n} = {money(per_table(l['items'])*n)}")
-    for s_ in ["977-4539", "growers in florida", "10% nonprofit discount", "$1,000", "50%", "7–14", "3-day", "late winter", "made to order", "illustrative render", "just ask"]:
+    for s_ in ["977-4539", "growers in florida", "10% nonprofit discount", "$1,000", "50%", "7–14", "3-day", "late winter", "made to order", "illustrative render", "just ask", "our recommendation", "best value", "right ballpark"]:
         check(s_.lower() in low, f"{name}: mentions {s_}")
 
 info = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True).stdout
@@ -58,13 +58,13 @@ async def ui():
             bad = await pg.evaluate("[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)")
             check(not bad, f"all images load at {vp['width']}px")
             check(not errs, f"no console/network errors at {vp['width']}px {errs}")
-        # builder: starts at "one garden bowl", 30 tables
+        # builder: starts at the recommended trio, 30 tables
         txt = lambda s: pg.inner_text(s)
-        check(await txt("#per") == "$40.50" and await txt("#total") == "$1,215", "builder starts at one garden bowl, 30 tables = $1,215")
+        check(await txt("#per") == "$121.50" and await txt("#total") == "$3,645", "builder starts at recommended trio, 30 tables = $3,645")
         await pg.click('.seg button[data-n="40"]')
-        check(await txt("#total") == "$1,620", "builder 40 tables = $1,620")
-        await pg.click('.chip[data-chip="trio"]')
-        check(await txt("#total") == "$4,860", "trio preset at 40 = $4,860")
+        check(await txt("#total") == "$4,860", "builder 40 tables = $4,860")
+        await pg.click('.chip[data-chip="one"]')
+        check(await txt("#total") == "$1,620", "best-value preset at 40 = $1,620")
         await pg.click('.chip[data-chip="favors"]')
         check(await txt("#total") == "$4,500", "favors preset at 40 = $4,500")
         await pg.click('.chip[data-chip="clear"]')

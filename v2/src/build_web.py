@@ -35,8 +35,8 @@ def look_cards():
     out = []
     for l in LOOKS:
         pt = per_table(l["items"])
-        tag = f'<span class="tag{" pick" if l["tag"].startswith("Our pick") else ""}">{esc(l["tag"])}</span>' if l["tag"] else ""
-        out.append(f'''<article class="look{" is-pick" if l["tag"] and l["tag"].startswith("Our pick") else ""}">
+        tag = f'<span class="tag{" pick" if l["tag"].startswith("Our rec") else ""}">{esc(l["tag"])}</span>' if l["tag"] else ""
+        out.append(f'''<article class="look{" is-pick" if l["tag"] and l["tag"].startswith("Our rec") else ""}">
 <figure><img src="img/render-{l["render"]}-card.jpg" alt="Illustrative render: {esc(contents(l["items"]))} on a banquet table"></figure>
 <div class="look-b"><div class="look-h"><h3>{esc(l["name"])}</h3>{tag}</div>
 <p class="contents">{esc(contents(l["items"]))}</p>
@@ -262,7 +262,7 @@ $('#other').addEventListener('input',e=>{const v=parseInt(e.target.value,10); if
 function preset(id){const l=LOOKS.find(x=>x.id===id); P.forEach(p=>q[p.id]=0); l.items.forEach(([pid,k])=>q[pid]=k); render();}
 $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{preset(b.dataset.preset); document.getElementById('build').scrollIntoView({block:'start'});}));
 $$('.chip[data-chip]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.chip==='clear'){P.forEach(p=>q[p.id]=0);render();} else preset(b.dataset.chip);}));
-preset('one');
+preset('trio');
 }
 """
 

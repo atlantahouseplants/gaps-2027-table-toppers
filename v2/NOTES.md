@@ -38,3 +38,7 @@
 - **Phone number:** (404) 977-4539 everywhere in the menu. `brief/06` still lists (404) 937-6056; it's left as the record.
 - **Sourcing copy** now says fresh plants from our growers in Florida plus some grown locally, built by our team.
 - **The "How most clients order" band** names the two approaches: planted bowls per table (one each, or mix and match), and individual succulents at each seat.
+
+## Dec 8, 6:50 pm
+- **The two looks Geoff recommends now lead everywhere:** "Our recommendation" is the 8" garden bowl with two 6" succulent dishes ($121.50 a table). "Best value" is one 8" garden bowl ($40.50). The builder opens on the recommendation.
+- **The next step is now "right ballpark? Let's dial it in on a call or by email and we'll send a firm quote."** It no longer asks her to order. Deposit terms stay in the Terms section.

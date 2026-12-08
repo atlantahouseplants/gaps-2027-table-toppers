@@ -136,7 +136,7 @@ def foot(n, total=7):
 def pill(tag):
     if not tag:
         return ""
-    return f'<span class="pill{" pick" if tag.startswith("Our pick") else ""}">{esc(tag)}</span>'
+    return f'<span class="pill{" pick" if tag.startswith("Our rec") else ""}">{esc(tag)}</span>'
 
 
 def fam_block(f, first=False):
@@ -154,7 +154,7 @@ def build():
         f'<tr><td><b>{esc(l["name"])}</b>{pill(l["tag"])}<small>{esc(contents(l["items"]))}</small></td>'
         f'<td class="num">{unit(per_table(l["items"]))}</td><td class="num">{money(per_table(l["items"])*30)}</td>'
         f'<td class="num">{money(per_table(l["items"])*40)}</td></tr>' for l in LOOKS)
-    looks = "".join(f'''<article class="look{" pick" if l["tag"] and l["tag"].startswith("Our pick") else ""}">
+    looks = "".join(f'''<article class="look{" pick" if l["tag"] and l["tag"].startswith("Our rec") else ""}">
 <img src="{IMG}render-{l["render"]}-card.jpg" alt="Illustrative render: {esc(contents(l["items"]))}">
 <div class="look-b"><div class="look-h"><h3>{esc(l["name"])}</h3>{pill(l["tag"])}</div>
 <p class="contents">{esc(contents(l["items"]))}</p><p>{esc(l["line"])}</p>

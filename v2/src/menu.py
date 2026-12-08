@@ -64,10 +64,13 @@ def label(pid):
 
 GUESTS_SHOWN = 8
 LOOKS = [
-    dict(id="one", name="One garden bowl", tag="Our pick · best value", render="one-bowl",
+    dict(id="trio", name="Garden bowl + two succulent dishes", tag="Our recommendation", render="trio",
+         items=[("garden8", 1), ("succ6", 2)],
+         line="An 8\" garden bowl of tropical plants with a 6\" succulent dish on each side. Height in the middle, "
+              "texture at the sides, and low enough to talk over. The setup we recommend."),
+    dict(id="one", name="One garden bowl", tag="Best value", render="one-bowl",
          items=[("garden8", 1)],
-         line="A single 8\" garden bowl in the center of each table. Full and green, low enough to talk over, "
-              "and the lowest cost per table."),
+         line="A single 8\" garden bowl in the center of each table. Full and green, and the lowest cost per table."),
     dict(id="bromeliad", name="Bromeliad bowl", tag="Most color", render="bromeliad",
          items=[("brom10", 1)],
          line="One 10\" bowl of blooming bromeliads per table. A bright, cheerful centerpiece that lasts well past the event."),
@@ -75,10 +78,6 @@ LOOKS = [
          items=[("garden8", 1), ("succ2", GUESTS_SHOWN)],
          line=f"An 8\" garden bowl in the center and a 2\" succulent at every place setting for guests to take home. "
               f"Priced here for {GUESTS_SHOWN} guests per table; each favor is $9.00."),
-    dict(id="trio", name="Garden bowl + two succulent dishes", tag="Fullest table", render="trio",
-         items=[("garden8", 1), ("succ6", 2)],
-         line="An 8\" garden bowl flanked by two 6\" succulent dishes. Height in the middle, texture at the sides — "
-              "our most finished look."),
 ]
 
 
@@ -101,7 +100,7 @@ _EXPECT = {"garden6": 31.5, "garden8": 40.5, "garden10": 63, "succ6": 40.5, "suc
            "basket6": 31.5, "basket8": 40.5, "basket10": 54, "succ2": 9, "succ4": 16.2}
 for _k, _v in _EXPECT.items():
     assert abs(P[_k]["price"] - _v) < 0.001, _k
-assert [per_table(l["items"]) for l in LOOKS] == [40.5, 63, 112.5, 121.5]
+assert [per_table(l["items"]) for l in LOOKS] == [121.5, 40.5, 63, 112.5]
 for _l in LOOKS:
     assert per_table(_l["items"]) * 30 >= MINIMUM
 
@@ -146,9 +145,9 @@ GEORGIA = ("You asked about native Georgia plants, and we want to be straight wi
            "we will happily work them in.")
 CARE = ("After the event: bright, indirect light. Water garden bowls and baskets when the top of the soil is dry; "
         "succulents only every couple of weeks; bromeliads by filling the center cup.")
-NEXT = ("Reply with the look you like — or your own mix — and your table count. "
-        "We will confirm the details and send the deposit request.")
-NEXT_NEEDS = "Before delivery we will also need the hotel’s delivery window and any vendor requirements."
+NEXT = ("Let us know if this is in the right ballpark. If something catches your eye, we can jump on a quick call "
+        "or trade a few emails to dial it in, and we’ll put together a firm quote.")
+NEXT_NEEDS = "Before delivery we’ll also need the hotel’s delivery window and any vendor requirements."
 
 BUILD_EXAMPLES = [
     ('One 10" garden bowl', [("garden10", 1)]),
