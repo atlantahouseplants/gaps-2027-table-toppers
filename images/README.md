@@ -36,6 +36,13 @@ basket, so they belong in the repo — use them at inset size or as tight crops.
 Per-file verdicts and crop guidance: `batch-01/README.md`. Contact sheet:
 `contact-sheet-batch-01.jpg`.
 
+## Batch 02 — second bowl + two shelf displays
+
+`images/batch-02/` — a second real low, wide brown glazed bowl (the closest reference to Option A's
+8" tropical dish) plus two multi-pot shelf shots. Same verdict: **documentary**. Only
+`bowl-brown-glazed-mixed-02.jpg` is worth cropping (4/10). No readable text or tags in this batch.
+Per-file notes: `batch-02/README.md` · `contact-sheet-batch-02.jpg`.
+
 ## What this means for design
 
 There is **no** photograph of: a banquet round set with three centerpieces at correct scale; the
