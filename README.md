@@ -28,7 +28,8 @@ includes hand delivery and placement on every table at the Hyatt.
 | `IMAGE-BRIEF.md` | What photography exists, what is missing, and generation/shot prompts. |
 | `brief/01-lead.md` | Lead #72 — how she arrived, form fields, her message verbatim, the auto-ack bug. |
 | `brief/02-call-notes-2026-12-03.md` | What Amy actually said on the call and what Geoff decided. |
-| `brief/03-pricing-and-options.md` | SKU costs, sell prices, the three tiers, margins, table-count math. |
+| `brief/03-pricing-and-options.md` | SKUs, costs, sell prices, the three tiers, margins, table-count math, price verification. |
+| `brief/supplier/` | Southland price/availability export (2026-12-08) + the reconciliation of our eight SKUs. |
 | `brief/04-logistics-and-terms.md` | Venue, dates, delivery/placement, deposit, turnaround, guarantee. |
 | `brief/05-open-questions.md` | The four decisions still open with Geoff. |
 | `brief/06-brand-and-copy-rules.md` | Voice, claims we can and cannot make, what never goes in client copy. |
@@ -59,6 +60,6 @@ includes hand delivery and placement on every table at the Hyatt.
 ## Rules
 
 - Do not invent pricing, availability, lead times, or client quotes. If a number is not in this repo, ask.
-- **Prices are verified against Southland's Jan 1 2026 list — but the succulent dishes are "By Request" and the 8" row has an unexplained second price. Read `brief/03-pricing-and-options.md` → "Price verification" before treating any cost as firm.**
+- **Prices are verified twice: Southland's Jan 1 2026 workbook and the current FOLIAGE export received 2026-12-08 — identical on every line we use. Dish gardens and euro baskets are `Available`; the succulent gardens are `By Request` with a "base price" caveat. Read `brief/03-pricing-and-options.md` and `brief/supplier/README.md` before treating any cost or availability as firm.**
 - "Native Georgia plants" is a **seasonal note**, not a line item — early March is late winter here.
 - Nothing goes to the client without Geoff's approval. This repo is private: it contains client contact details and internal cost/margin data.

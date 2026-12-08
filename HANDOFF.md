@@ -26,11 +26,13 @@ produce goes to the client without his approval.**
 2. `brief/01-lead.md` — how the lead arrived, her message verbatim, the wrong-acknowledgement story.
 3. `brief/02-call-notes-2026-12-03.md` — what she actually wants and the 30-vs-40 table problem.
 4. `brief/03-pricing-and-options.md` — SKUs, costs, the three tiers, margins (**internal — never on a
-   client page**).
-5. `brief/04-logistics-and-terms.md` — venue, delivery, deposit, guarantee, the Georgia-natives note.
-6. `brief/06-brand-and-copy-rules.md` — voice, allowed claims, forbidden claims.
-7. `IMAGE-BRIEF.md` and `images/README.md` — what photography we have, what is missing.
-8. `proposal-v1/spec.json` — the spec v1.0 was generated from; reuse its language where it is good.
+   client page**), and the price verification.
+5. `brief/supplier/README.md` — the current Southland price/availability export and what it does and
+   does not guarantee. **Read this before claiming anything about availability.**
+6. `brief/04-logistics-and-terms.md` — venue, delivery, deposit, guarantee, the Georgia-natives note.
+7. `brief/06-brand-and-copy-rules.md` — voice, allowed claims, forbidden claims.
+8. `IMAGE-BRIEF.md` and `images/README.md` — what photography we have, what is missing.
+9. `proposal-v1/spec.json` — the spec v1.0 was generated from; reuse its language where it is good.
 
 ## The image corpus (updated Dec 8, 2026)
 
@@ -96,6 +98,9 @@ sales tax not included · any 6" green dish can swap to a succulent dish for +$8
 - **"Native Georgia plants"** is a seasonal note, never a promised line item. Early March is late
   winter here; say so plainly and elegantly.
 - **No Grand Hyatt photography or branding** — we have no rights and it implies a partnership.
+- **Availability language must match the supplier file.** Dish gardens and euro basket gardens are
+  `Available`; the succulent gardens are `By Request` at base price. Do not write "in stock",
+  "ready to ship", or a lead time the supplier has not given.
 - **One brand:** Atlanta Houseplants. Do not introduce the AWP sister brand.
 - The **margin/cost data is internal.** It never appears in v2 deliverables.
 - Do not show faces; no readable text baked into imagery; no coloured planters.

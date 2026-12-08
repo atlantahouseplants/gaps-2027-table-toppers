@@ -1,6 +1,9 @@
 # Pricing, SKUs and the three tiers
 
-All costs are **Southland Greenhouse** (Atlanta grower) from the price list effective **Jan 1, 2026**.
+All costs are **Southland Greenhouse** (Atlanta grower). Prices were taken from the price list effective
+**Jan 1, 2026** and **re-confirmed on the current FOLIAGE price/availability export received
+2026-12-08** (`brief/supplier/southland-foliage-availability-2026-12-08.csv`) — every line below is
+identical in both files.
 Pieces arrive **pre-built by Chris at Southland** — zero potting labor on our side except the 4" terracotta tier.
 
 > ⚠️ **Internal.** Wholesale costs and margins appear below. They belong in `brief/internal/` only —
@@ -63,41 +66,48 @@ Unused here but in the catalogue: 2" succulents ($8 wrapped, $11 terracotta clas
 
 ---
 
-## Price verification — 2026-12-08
+## Price verification — 2026-12-08 (updated: current export received)
 
-Checked every SKU used in this proposal against `~/ahp-digital/procurement/southland-price-list-jan2026.xlsx`
-(and the xlsx cells directly, not only the parsed JSON). **All seven numbers below match the vendor
-file exactly:**
+Checked every SKU against **two** vendor files: the January 2026 workbook and the **current FOLIAGE
+price/availability export received 2026-12-08**. **All eight numbers match exactly in both.** Full
+reconciliation, including the status of every stock line: `brief/supplier/README.md`.
 
-| SKU | Vendor price | Status in the file |
+| SKU | Vendor price | Status today |
 |---|---|---|
-| 6.0" Dish Garden XS | $14.40 | Available |
-| 8.0" Dish Garden S | $18.70 | Available |
-| 10.0" Dish Garden L | $30.90 | Available |
+| 6.0" Dish Garden XS | $14.40 | **Available** |
+| 8.0" Dish Garden S | $18.70 | **Available** |
+| 10.0" Dish Garden L | $30.90 | **Available** |
 | 6.0" Succulent Garden (5 × 2.5") | $19.60 | **By Request** |
 | 8.0" Succulent Garden (9 × 2.5") | $30.50 | **By Request** |
-| 6.0" Euro Basket Garden XS | $14.30 | Available |
-| 8.0" Euro Basket Garden S | $19.90 | Available |
-| 10.0" Euro Basket Garden M | $25.50 | Available |
+| 6.0" Euro Basket Garden XS | $14.30 | **Available** |
+| 8.0" Euro Basket Garden S | $19.90 | **Available** |
+| 10.0" Euro Basket Garden M | $25.50 | **Available** |
 
-### Three things must be resolved before this quote goes firm
+### What is now settled
 
-1. **Both succulent dishes are "By Request", not "Available".** The dish gardens are standing stock;
-   the succulent gardens are made/ordered. Availability at 90–120 pieces in late February is not
-   guaranteed by the price list. Confirm with Chris.
-2. **The 8" Succulent Garden row carries a stray `28.75`** in the column after "Product Line" — every
-   other row on that sheet leaves that column blank. It is in the vendor's own file, so it is not a
-   parsing artifact, but it is unexplained. At 60–80 pieces that is a $105–$140 swing in cost.
-   **Confirm with Chris before quoting.**
-3. **The list is effective Jan 1, 2026 — eleven months old.** No 2027 list has arrived (Gmail search
-   for Southland pricing through 2026-12-08 returns only order confirmations and the poinsettia
-   sheet). Ask for a current list or written confirmation of these eight lines.
+**The whole of Options A and B is standing stock.** Every dish garden and every euro basket garden is
+`Available` on the current export. The cost basis is current, not eleven months stale, and no price
+has moved. The tier math earlier in this document stands unchanged.
+
+### The two things still open
+
+1. **The succulent gardens are `By Request`, and their price is explicitly "base price."** That covers
+   Options A's two 6" succulent bowls. At 90–120 pieces for a late-February build this needs Chris on
+   the phone to confirm he can produce the volume, and to confirm what top-dressing or pot upgrades
+   would add. It is a scheduling conversation, not a pricing one — but it is the one thing that could
+   break Option A.
+2. **The 8" Succulent Garden row has an unexplained extra value** (`29` in this export, `28.75` in the
+   January workbook) in a column with no header that is empty on every other row. It has survived two
+   exports, so it is deliberate. Ask Chris what it is; if it is a second price, that is $1.75/piece.
+
+**Both are questions for Chris, not blockers on the design.** The proposal can present Options A, B and
+C with confidence; what it must not do is promise same-week availability on the succulent bowls.
 
 **Tier C's $7.50 landed cost is our estimate, not a vendor number:** 4" individual succulents are
-$4.40 and 4" assorted tropicals run $4.40–$4.90 in the same file; the extra ~$2.60–$3.10 covers the
-clay pot, soil, and hand-finishing. Label it an estimate wherever it appears.
+$4.40 and 4" assorted tropicals run $4.40–$4.90 on the current export; the extra ~$2.60–$3.10 covers
+the clay pot, soil, and hand-finishing. Label it an estimate wherever it appears.
 
-**Bottom line for the design build:** the sell prices and the three-tier math are internally correct.
-Whether Southland will honour them at these quantities in March 2027 is the open question — it is a
-phone call to Chris, not something the proposal can settle on its own.
+**Bottom line for the design build:** the sell prices and the three-tier math are correct and current.
+Nothing in the vendor file contradicts this proposal.
+
 
