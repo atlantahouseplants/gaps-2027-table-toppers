@@ -42,3 +42,9 @@
 ## Dec 8, 6:50 pm
 - **The two looks Geoff recommends now lead everywhere:** "Our recommendation" is the 8" garden bowl with two 6" succulent dishes ($121.50 a table). "Best value" is one 8" garden bowl ($40.50). The builder opens on the recommendation.
 - **The next step is now "right ballpark? Let's dial it in on a call or by email and we'll send a firm quote."** It no longer asks her to order. Deposit terms stay in the Terms section.
+
+## Dec 8, 7 pm: bigger gallery
+- **The gallery is now 28 photos on the web and 24 in the PDF** (pages 7–8, so the PDF is 8 pages).
+- **Twelve tag-free bench shots added.** Three tagged frames were added too, each only where the crop removes the tag entirely: the croton basket, the philodendron bowl, and the 8" basket. The 8" basket photo in the menu was re-cropped below its tag as well.
+- **Two near-duplicates dropped** (`sku-euro-basket-6` = batch-06 syngonium basket; `sku-dish-garden-10` ≈ batch-01 large bowl), plus the second copy of the 8" basket shot.
+- **Still excluded:** the pink-croton basket (tags in the middle of the plants), the basket pair ("MADE IN CHINA" tag), cactus, and the GT install crops.

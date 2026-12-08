@@ -32,7 +32,7 @@ for name, txt in [("web", web), ("pdf", pdf)]:
         check(s_.lower() in low, f"{name}: mentions {s_}")
 
 info = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True).stdout
-check("Pages:           7" in info, "pdf: 7 pages (gallery added on page 7)")
+check("Pages:           8" in info, "pdf: 8 pages (gallery on pages 7-8)")
 fonts = subprocess.run(["pdffonts", str(PDF)], capture_output=True, text=True).stdout
 check("Type 3" not in fonts and "Instrument" in fonts and "Liberation" not in fonts, "pdf: vector text, Instrument fonts only")
 check(not re.search(r'(src|href)="https?://(?!atlantahouseplants)', src), "web: no external assets")

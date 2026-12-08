@@ -1,4 +1,4 @@
-"""Print edition: seven US-Letter pages from the same menu data. Writes v2/print/print.html."""
+"""Print edition: eight US-Letter pages from the same menu data. Writes v2/print/print.html."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from menu import *  # noqa
@@ -129,7 +129,7 @@ def head(right):
     return f'<header class="top"><div class="brand">{MARK}<span>{BRAND["name"]}</span></div><div class="for">{right}</div></header>'
 
 
-def foot(n, total=7):
+def foot(n, total=8):
     return f'<footer class="foot"><span>{BRAND["phone"]} · {BRAND["email"]} · {BRAND["site"]}</span><span class="num">{n} / {total}</span></footer>'
 
 
@@ -164,7 +164,9 @@ def build():
                  f'<td class="num">{money(p["price"]*30)}</td><td class="num">{money(p["price"]*40)}</td><td><span class="box"></span></td></tr>' for p in PIECES)
     ex = "".join(f'<div><span>{esc(n)}</span><span class="num">{unit(per_table(it))} · {money(per_table(it)*30)} for 30</span></div>' for n, it in BUILD_EXAMPLES)
     why_points = "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in WHY_POINTS)
-    gal = "".join(f'<figure><img src="{IMG}{f}.jpg" alt="{esc(c)}"><figcaption>{esc(c)}</figcaption></figure>' for f, c, inp in GALLERY if inp)
+    gp = [g for g in GALLERY if g[2]]
+    gal1, gal2 = ("".join(f'<figure><img src="{IMG}{f}.jpg" alt="{esc(c)}"><figcaption>{esc(c)}</figcaption></figure>' for f, c, _ in chunk)
+                  for chunk in (gp[:12], gp[12:24]))
     included = "".join(f"<li>{esc(x)}</li>" for x in INCLUDED)
     terms = "".join(f"<div><dt>{esc(a)}.</dt> <dd>{esc(b)}</dd></div>" for a, b in TERMS)
     steps = "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in STEPS)
@@ -238,8 +240,15 @@ def build():
 <section class="page ivory">
   {head("Gallery")}
   <div class="intro"><div><p class="kicker">Gallery</p><h2>{esc(GALLERY_TITLE)}</h2></div><p>{esc(GALLERY_INTRO)}</p></div>
-  <div class="gal">{gal}</div>
+  <div class="gal">{gal1}</div>
   {foot(7)}
+</section>
+
+<section class="page white">
+  {head("Gallery, continued")}
+  <div class="gal" style="margin-top:0">{gal2}</div>
+  <p class="cap" style="margin-top:10pt">{esc(PHOTO_NOTE)}</p>
+  {foot(8)}
 </section>
 </body></html>"""
     OUT.mkdir(parents=True, exist_ok=True)

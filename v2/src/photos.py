@@ -12,7 +12,7 @@ CROPS = {
     "succulent-6-trio": ("usable/hero-bowls.jpg", (0, 250, 1600, 1150)),     # landscape: three 6" dishes
     "succulent-8": ("reference/sku-succulent-garden-8.jpg", (110, 0, 1000, 890)),
     "basket-6":   ("reference/sku-euro-basket-6.jpg", (0, 150, 750, 900)),
-    "basket-8":   ("reference/sku-euro-basket-8.jpg", (0, 40, 750, 790)),
+    "basket-8":   ("reference/sku-euro-basket-8.jpg", (0, 110, 750, 860)),   # starts below the tag in the top-left corner
     "basket-10":  ("reference/sku-euro-basket-10.jpg", (0, 150, 825, 975)),
     "bromeliad-10": ("batch-04/bromeliads-metal-pot-04.jpg", (0, 110, 960, 1070)),
     "succulent-4": ("reference/sku-potted-4in-terracotta.jpg", (140, 0, 965, 825)),
@@ -37,6 +37,19 @@ GALLERY = {
     "g-basket-syngonium": ("batch-06/basket-woven-pink-syngonium-06.jpg", B),
     "g-basket-kalanchoe": ("batch-07/basket-wicker-pink-kalanchoe-07.jpg", B),
     "g-basket-calathea":  ("batch-07/basket-wicker-kalanchoe-calathea-07.jpg", B),
+    # added Dec 8, 7 pm — more bench shots; tagged frames only where the crop removes the tag entirely
+    "g-garden-classic":   ("batch-01/bowl-brown-glazed-tropical-mix.jpg", B),
+    "g-garden-dieffenbachia": ("batch-05/pots-mixed-cordyline-dieffenbachia-05.jpg", B),
+    "g-garden-philodendron": ("batch-04/pot-speckled-variegated-philodendron.jpg", (64, 240, 896, 1280)),
+    "g-bench-colorful":   ("batch-02/pots-shelf-colorful-03.jpg", B),
+    "g-bench-blue-brown": ("batch-03/pots-shelf-blue-brown-green.jpg", B),
+    "g-bench-terracotta": ("batch-03/shelves-mixed-terracotta-blue.jpg", B),
+    "g-bench-assortment": ("batch-02/pots-shelf-assortment-02.jpg", B),
+    "g-bench-decorative": ("batch-01/pots-decorative-blue-white.jpg", B),
+    "g-basket-croton":    ("batch-04/basket-wicker-croton-mix-04.jpg", (64, 220, 896, 1260)),
+    "g-basket-8":         ("reference/sku-euro-basket-8.jpg", (70, 110, 750, 960)),
+    "g-succulent-tray":   ("reference/sku-succulent-2in-wrapped.jpg", (0, 31, 750, 968)),
+    "g-succulent-terracotta": ("reference/sku-potted-4in-terracotta.jpg", (220, 0, 880, 825)),
 }
 
 if __name__ == "__main__":
